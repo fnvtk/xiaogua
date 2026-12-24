@@ -6,4 +6,19 @@
     <!-- The same for the message to the running task and Continue's. -->
     <item name="steer_input" type="id" />
     <item name="continue_input" type="id" />
+    <!-- 小乖 home cards and screen controls. -->
+    <item name="home_voice_card" type="id" />
+    <item name="home_text_card" type="id" />
+    <item name="home_status_pill" type="id" />
+    <item name="home_input" type="id" />
+    <item name="home_mic" type="id" />
+    <item name="home_send" type="id" />
+    <item name="voice_messages" type="id" />
+    <item name="voice_status" type="id" />
+    <item name="voice_mute" type="id" />
+    <item name="voice_hangup" type="id" />
+    <item name="chat_messages" type="id" />
+    <item name="chat_input" type="id" />
+    <item name="chat_send" type="id" />
+    <item name="chat_mic" type="id" />
 </resources>

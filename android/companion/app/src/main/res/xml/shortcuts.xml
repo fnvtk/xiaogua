@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="ask_by_voice"
+        android:enabled="true"
+        android:icon="@drawable/xiaoguai_btn_mic"
+        android:shortcutShortLabel="@string/xg_home_voice"
+        android:shortcutLongLabel="@string/xg_voice_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="app.pinky.companion"
+            android:targetClass="app.pinky.companion.VoiceShortcut" />
+    </shortcut>
+</shortcuts>
