@@ -1,465 +1,390 @@
 <p align="center"><img src="assets/icon/pinky-macos-1024.png" width="112" alt=""></p>
 <h1 align="center">Pinky</h1>
-<p align="center"><b>Let AI use your iPhone or Android phone, with you in the loop: any agent from macOS, Windows or Linux, or Pinky itself, right on the phone.</b></p>
-<p align="center"><a href="https://github.com/DIYgod/pinky/releases/latest">Download</a> · <a href="#get-started">Get started</a> · <a href="#faq">FAQ</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
-<p align="center">English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a></p>
-<p align="center"><img src="assets/readme/demo.gif" width="760" alt="Claude Code types a reply in Messages; Pinky holds the Send tap until it is allowed, then the text goes out"><br><sub>A real Claude Code run on an Android 16 emulator. Pinky asks before payments by default; this run also asks before messages.</sub></p>
+<p align="center"><b>让 AI 用上你的 iPhone 和 Android 手机，关键一步你说了算：可以是 Mac、Windows、Linux 上的任何 Agent，也可以是手机上的 Pinky 自己。</b></p>
+<p align="center"><a href="https://github.com/DIYgod/pinky/releases/latest">下载</a> · <a href="#开始使用">开始使用</a> · <a href="#常见问题">常见问题</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
+<p align="center"><a href="README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+<p align="center"><img src="assets/readme/demo-zh.gif" width="760" alt="Claude Code 在短信里输入回复，Pinky 扣住「发送」这一下，等你允许后才发出去"><br><sub>在 Android 16 模拟器上真实运行的 Claude Code。Pinky 默认只在付款前询问，这次还设了发消息前也要问。</sub></p>
 
-Pinky lets any agent (Claude Code, Claude Desktop, Codex, Cursor or a script) operate a real iPhone or Android phone over MCP, while you watch on your computer, approve risky steps, take over and review what happened. Pinky can also do tasks by itself, with an AI model you choose: from your computer, or in Pinky's app right on the phone, with no computer at all. Whoever does the task, approvals are enforced by Pinky's gateway, not by instructions to the agent.
+Pinky 让任何 Agent（Claude Code、Claude Desktop、Codex、Cursor，或者一段脚本）通过 MCP 操作真实的 iPhone 或 Android 手机。你在电脑上看着它干活，有风险的步骤由你批准，随时可以接管，事后还能回看。Pinky 也能用你选的 AI 模型自己完成任务：在电脑上交给它，或者直接在手机上的 Pinky 应用里让它做，完全不用电脑。不管任务由谁来做，审批都由 Pinky 的网关执行，不靠给 Agent 的指令。
 
-- **Every platform.** One app for macOS (Apple silicon and Intel), Windows and Linux. It drives Android phones (Android 10 to 17) and iPhones on iOS 16 or later: nothing to install on iOS 27 and later, and Pinky on the iPhone, Pinky's app, installed once from a Mac with Xcode on iOS 17.4 to 26, which you can also choose on iOS 27 (tried there, on a phone below it and on Simulators). iOS 16 to 17.3 use WebDriverAgent over USB with Xcode for setup ([details](#phones)).
-- **Tiny and native.** The window is drawn by [MyGo](https://github.com/egoist/mygo) on the GPU, with no Electron and no webview: a 16–22 MB download that idles at about 70 MB of memory and 0% CPU on a Mac.
-- **Any agent, one click.** Settings › Agents connects Claude Code, Claude Desktop, Codex, Cursor and more, and any agent that can use MCP servers works, on the same computer or over HTTP.
-- **Pinky on the phone, no computer needed.** Pinky's app on Android and iPhone does tasks by itself with a model you choose, from DeepSeek, Qwen, Kimi and GLM to Claude, GPT, Gemini and local models in Ollama or LM Studio. Type or speak a task, or share something to it; on Android, ask about what the screen shows from a floating button or the power button, and let it work on a hidden background screen while you keep using the phone ([how](#pinky-on-the-phone)).
-- **Scheduled tasks and memory.** Pinky can run a task at set times or tell you when a condition holds, on the computer and on Android. After a task it may suggest a note to remember, such as a preference you told it, and keeps it only if you say yes ([more](#ask-pinky)).
-- **Locked phone? Unlock it from your computer.** Save the phone's PIN in Pinky once, then confirm each unlock with Touch ID, Windows Hello or your keyring's password, or confirm once to let Pinky unlock it for agents' tasks for up to 24 hours. Agents never see the PIN.
-- **Free and open source** under the Apache-2.0 license, with no account to create.
+- **全平台**：一个应用，macOS（Apple 芯片和 Intel）、Windows、Linux 都能用。能操作 Android 手机（Android 10 到 17）和 iOS 16 及以上的 iPhone。iOS 27 及以上可以什么都不装，也可以选用 iPhone 上的 Pinky；iOS 17.4 到 26 要在装有 Xcode 的 Mac 上装一次 iPhone 上的 Pinky（已在 iOS 27 手机、更低版本的手机和模拟器上试过）。iOS 16 到 17.3 通过 USB 使用 WebDriverAgent，设置时需要 Xcode（[详情](#手机)）。
+- **小巧原生**：窗口由 [MyGo](https://github.com/egoist/mygo) 在 GPU 上绘制，没有 Electron，也没有 webview：安装包 16–22 MB，在 Mac 上空闲时内存约 70 MB，CPU 0%。
+- **任何 Agent，一键接入**：在「设置 › 智能体」里点一下就能接入 Claude Code、Claude Desktop、Codex、Cursor 等；任何支持 MCP 的 Agent 都能用，在同一台电脑上或者通过 HTTP 都行。
+- **手机上的 Pinky，不用电脑也能做事**：Android 和 iPhone 上的 Pinky 应用能用你选的模型自己完成任务，DeepSeek、通义千问、Kimi、智谱 GLM、Claude、GPT、Gemini 都行，也可以用 Ollama 或 LM Studio 里的本地模型。打字或说出任务，或者把内容分享给它都可以；在 Android 上，还能用悬浮按钮或电源键问它屏幕上的内容，让它在隐藏的后台屏幕上干活，你照常用手机（[怎么设置](#pinky-on-the-phone)）。
+- **定时任务和记忆**：Pinky 可以在设定的时间执行任务，或者在某个条件满足时通知你，电脑和 Android 上都行。任务结束后，它可能会建议记住一些内容，比如你说过的偏好，你同意了才会保存（[详情](#交给-pinky)）。
+- **手机锁着也能在电脑上解锁**：在 Pinky 里保存一次手机的 PIN 码，之后每次解锁用 Touch ID、Windows Hello 或密钥环密码确认；也可以只确认一次，让 Pinky 在最长 24 小时内为 Agent 的任务解锁。Agent 永远看不到 PIN 码。
+- **开源免费**，Apache-2.0 协议，不用注册账号。
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/card-approval.jpg" width="100%" alt="You decide what waits: Pinky's window holds an agent's Send tap until you click Allow"><br><b>You approve the risky steps.</b> Payments, trades and transfers wait for your click; in Settings › Safety you can have sends, orders, deletions, calls, installs, links that leave the app and settings changes wait too, or every step. Pinky spots these buttons in 10 languages. The rules run in Pinky's gateway, so an agent can't approve itself, even when text on the screen tries to talk it into it.</td>
-<td width="50%" valign="top"><img src="assets/readme/card-off-limits.jpg" width="100%" alt="Off-limits by default: Settings › Safety with when agents ask you, and the blocked apps"><br><b>Off-limits by default.</b> Banking, wallet and password-manager apps are invisible to agents, and agents can't type into password or one-time-code fields. When an agent needs a banking or wallet app for a task, it asks, and you can allow that app for that task only. Every new agent needs your approval and gets only the scope you give it.</td>
+<td width="50%" valign="top"><img src="assets/readme/card-approval-zh.jpg" width="100%" alt="哪些操作要先问，你来定：Pinky 的窗口扣住 Agent 的「发送」，等你点「允许」"><br><b>有风险的步骤由你批准。</b>付款、交易和转账会等你点头；在「设置 › 安全」里，还可以让发送、下单、删除、打电话、装 App、跳出 App 的链接和更改设置也先问你，或者每一步都问。Pinky 能认出 10 种语言里的这些按钮。规则在 Pinky 的网关里执行，Agent 没法自己批准，屏幕上的文字想说服它也没用。</td>
+<td width="50%" valign="top"><img src="assets/readme/card-off-limits-zh.jpg" width="100%" alt="这些它碰不到：「设置 › 安全」里的询问方式和已屏蔽的应用"><br><b>默认碰不到。</b>银行、钱包和密码管理器类 App 对 Agent 隐身，Agent 也不能往密码框和验证码框里输入。Agent 在任务中需要用银行或钱包 App 时会先问你，你可以只在这次任务里放行这个 App。每个新 Agent 都要你批准，只能拿到你给的权限范围。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/card-second-screen.jpg" width="100%" alt="A hidden second screen for the agent: the agent's screen beside the phone's own home screen"><br><b>Your phone stays yours.</b> On Android 13 and later, agents work on a hidden second screen, so the phone's own screen stays yours, or off and locked. On older Android phones and on iPhones they use the main screen.</td>
-<td width="50%" valign="top"><img src="assets/readme/card-take-over.jpg" width="100%" alt="Take over any time: Claude Code is paused while you are in control, until you hand back"><br><b>Take over any time.</b> Click the mirror and the agent pauses until you hand back; on Android, touching the phone yourself pauses it too. Stop all is ⌥⌘. (Ctrl+Alt+. on Windows and Linux) from anywhere.</td>
+<td width="50%" valign="top"><img src="assets/readme/card-second-screen-zh.jpg" width="100%" alt="它用第二块屏幕，手机还是你的：Agent 的屏幕和手机自己的主屏幕并排"><br><b>手机还是你的。</b>在 Android 13 及以上，Agent 在隐藏的第二块屏幕上干活，手机自己的屏幕照常归你用，也可以熄屏锁着。较老的 Android 手机和 iPhone 上，Agent 用的是主屏幕。</td>
+<td width="50%" valign="top"><img src="assets/readme/card-take-over-zh.jpg" width="100%" alt="随时接管：你在操作时 Claude Code 暂停，直到你交还"><br><b>随时接管。</b>点一下投屏，Agent 就暂停，直到你交还；在 Android 上，你亲手碰一下手机也会让它暂停。「全部停止」的快捷键是 ⌥⌘.（Windows 和 Linux 上是 Ctrl+Alt+.），在哪儿都能按。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/card-recording.jpg" width="100%" alt="Every run, on the record: a finished task's steps beside its screen recording"><br><b>Every run is on the record.</b> Each step in plain words, screenshots and a screen recording with a mark per step, exportable as an HTML report. It all stays on your computer.</td>
-<td width="50%" valign="top"><img src="assets/readme/card-iphone.jpg" width="100%" alt="On iPhone too: Pinky holds a Delete tap in Photos until you click Allow"><br><b>iPhones too.</b> The same gateway, approvals and records work on iOS 16 and later (<a href="#phones">what works</a>). Shown here on the iOS Simulator, with deletions set to ask.</td>
+<td width="50%" valign="top"><img src="assets/readme/card-recording-zh.jpg" width="100%" alt="每一步都有记录：一次任务的步骤和它的录屏"><br><b>每次运行都有记录。</b>每一步都用大白话记下来，配上截图和录屏，录屏上每一步都有标记，还能导出成 HTML 报告。这些都只存在你的电脑上。</td>
+<td width="50%" valign="top"><img src="assets/readme/card-iphone-zh.jpg" width="100%" alt="iPhone 上也一样：Pinky 扣住照片里的「删除」，等你点「允许」"><br><b>iPhone 也一样。</b>同样的网关、审批和记录，iOS 16 及以上都能用（<a href="#手机">能做什么</a>）。图里是 iOS 模拟器，设了删除前要问。</td>
 </tr>
 </table>
 
-**Status:** pre-alpha. Claude Code has used real phones through it end to end (an Android phone over USB, an iPhone on iOS 27, and an iPhone XS Max on iOS 18.7.11 through Pinky Helper, the app Pinky on the iPhone replaces), and agents can connect over stdio or HTTP. Pinky on the phone has done tasks with a real model on a Mi 10 Pro (Android 17) and an iPhone 13 mini (iOS 27.0.1). Unlocking from the computer, background work on Android, recordings, export, Wi-Fi pairing and the phone's files are built; some of it still waits for a person to try it. See [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) for what works today and how to try it.
+**状态**：pre-alpha。Claude Code 已经通过它在真机上完整跑通过（一台用 USB 连接的 Android 手机、一台 iOS 27 的 iPhone，和一台通过 Pinky 助手（iPhone 上的 Pinky 的前身）连接的 iOS 18.7.11 iPhone XS Max），Agent 可以通过 stdio 或 HTTP 连接。手机上的 Pinky 已经在 Mi 10 Pro（Android 17）和 iPhone 13 mini（iOS 27.0.1）上用真实模型完成过任务。从电脑解锁、Android 后台工作、录屏、导出、Wi-Fi 配对和手机文件都已经做好，其中一部分还在等人实际试用。现在哪些能用、怎么试，见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。
 
-## Get started
+## 开始使用
 
-Install Pinky, connect your phone and add Pinky to your agent. Then ask the agent to do something on the phone, and watch it work in Pinky's window.
+装好 Pinky，连上手机，再把 Pinky 接入你的 Agent。然后让 Agent 在手机上做点什么，在 Pinky 的窗口里看它干活。
 
-### What you need
+### 需要准备什么
 
-| | You need |
+| | 需要 |
 | --- | --- |
-| **Mac** | macOS 13 or later, with Apple silicon or Intel |
-| **Windows** | Windows 10 or 11, 64-bit (x64) |
-| **Linux** | A 64-bit PC (x86-64) with Ubuntu 20.04, Debian 11 or a newer system (glibc 2.29 or later), and GTK 3 |
-| **Android phone** | Android 10 to 17 and a USB cable. Pinky brings its own adb; on Windows some phones need a USB driver, and on Linux USB access ([below](#usb-on-windows-and-linux)). Huawei phones on HarmonyOS 5 or later (HarmonyOS NEXT) run no Android, and [Pinky on the phone](#pinky-on-the-phone) gets no accessibility permission in their compatibility environment: Pinky can't use them |
-| **iPhone or iPad** | iOS 16 or later and a USB cable. From iOS 17.4, Wi-Fi also works after setup ([below](#iphones-and-ipads-over-wi-fi)). Pinky mounts Apple's developer disk image, which comes with Xcode or can be downloaded from a third-party mirror when you ask ([below](#iphone)). iOS 17.4 to 26 use [Pinky on the iPhone](#iphones-on-ios-174-to-26). iOS 16 to 17.3 use [WebDriverAgent over USB](#iphones-on-ios-16-to-173). |
-| **Simulators and emulators** | Optional, in place of a phone or next to one: an iOS Simulator on a Mac with Xcode, or an Android emulator from Android Studio. You create them there; Pinky starts them ([below](#phones)) |
-| **Agent** | Any agent that can use MCP servers, such as Claude Code, Claude Desktop, Codex or Cursor |
+| **Mac** | macOS 13 或更高版本，Apple 芯片或 Intel 都行 |
+| **Windows** | Windows 10 或 11，64 位（x64） |
+| **Linux** | 64 位 PC（x86-64），Ubuntu 20.04、Debian 11 或更新的系统（glibc 2.29 或更高），以及 GTK 3 |
+| **Android 手机** | Android 10 到 17，一根 USB 线。Pinky 自带 adb；Windows 上个别手机要装 USB 驱动，Linux 上要开放 USB 访问权限（[见下文](#windows-和-linux-上的-usb)）。运行 HarmonyOS 5 及以后版本（HarmonyOS NEXT）的华为手机没有 Android，[手机上的 Pinky](#手机上的-pinky) 在它们的兼容环境里也拿不到无障碍权限，Pinky 无法使用 |
+| **iPhone 或 iPad** | iOS 16 或更高版本，需要一根 USB 线。iOS 17.4 起，设置后也可以通过 [Wi-Fi](#通过-wi-fi-使用-iphone-和-ipad) 连接。Pinky 可以挂载 Apple 的开发者磁盘映像：它随 Xcode 提供，也可以在你同意后从第三方镜像下载（[详情](#iphone)）。iOS 17.4 到 26 使用 [iPhone 上的 Pinky](#ios-174-到-26-的-iphone)。iOS 16 到 17.3 [通过 USB 使用 WebDriverAgent](#ios-16-到-173-的-iphone) |
+| **模拟器** | 可选，代替手机或者和手机一起用：装了 Xcode 的 Mac 上的 iOS 模拟器，或者 Android Studio 的 Android 模拟器。模拟器在它们那里创建，由 Pinky 启动（[见下文](#手机)） |
+| **Agent** | 任何能用 MCP 服务器的 Agent，比如 Claude Code、Claude Desktop、Codex 或 Cursor |
 
-### 1. Download and install Pinky
+### 1. 下载并安装 Pinky
 
-Get Pinky from [the latest release](https://github.com/DIYgod/pinky/releases/latest):
+从[最新发布](https://github.com/DIYgod/pinky/releases/latest)下载 Pinky：
 
-- **Mac:** download `pinky-<version>-arm64.dmg` for a Mac with Apple silicon (M1 or later) or `pinky-<version>-amd64.dmg` for an Intel Mac. Open it and drag Pinky to Applications. With [Homebrew](https://brew.sh), `brew install --cask diygod/tap/pinky` does the same.
-- **Windows:** download `pinky-setup-<version>-amd64.exe` and run it. It installs Pinky for your account, without administrator rights. The installer is not signed yet, so SmartScreen may say that Windows protected your PC: choose **More info**, then **Run anyway**. To use Pinky without installing it, unzip `pinky-<version>-windows-amd64.zip` and open `Pinky.exe`.
-- **Linux:** on Debian and Ubuntu, download `pinky_<version>_amd64.deb` and install it with `sudo apt install ./pinky_<version>_amd64.deb`. On other systems, unpack `pinky-<version>-linux-amd64.tar.gz` into a folder of its own and run `pinky` in it.
+- **Mac**：Apple 芯片（M1 或更新）的 Mac 下载 `pinky-<version>-arm64.dmg`，Intel Mac 下载 `pinky-<version>-amd64.dmg`。打开后把 Pinky 拖进「应用程序」。用 [Homebrew](https://brew.sh) 的话，`brew install --cask diygod/tap/pinky` 也一样。
+- **Windows**：下载 `pinky-setup-<version>-amd64.exe` 并运行。它会把 Pinky 装在你自己的账户下，不需要管理员权限。安装程序暂时还没有签名，所以 SmartScreen 可能会提示「Windows 已保护你的电脑」：点「更多信息」，再点「仍要运行」。不想安装的话，解压 `pinky-<version>-windows-amd64.zip`，打开里面的 `Pinky.exe` 就行。
+- **Linux**：Debian 和 Ubuntu 下载 `pinky_<version>_amd64.deb`，用 `sudo apt install ./pinky_<version>_amd64.deb` 安装。其他系统把 `pinky-<version>-linux-amd64.tar.gz` 解压到一个单独的文件夹，运行里面的 `pinky`。
 
-Pinky looks for new versions by itself and, on a Mac, with the Windows installer and unpacked from the Linux `.tar.gz`, installs them too ([Updates](#updates)).
+Pinky 会自己检查新版本；Mac 版、用 Windows 安装程序装的 Pinky 和从 Linux 的 `.tar.gz` 解压出来的 Pinky 还会自己装好更新（见[更新](#更新)）。
 
-### 2. Connect your phone
+### 2. 连接手机
 
-Open Pinky and choose **Add phone**. A phone that is ready shows up in Pinky's window; when something is missing, the phone's page in Pinky says what.
+打开 Pinky，选「添加手机」。准备好的手机会出现在 Pinky 的窗口里；还缺什么的话，手机页面会告诉你。
 
 #### Android
 
-**Add phone › Android** shows these steps for your phone's brand, with its own menu names and extra switches: Xiaomi, OPPO, vivo, HONOR, HUAWEI, Samsung and Pixel, and general steps for the rest.
+「添加手机 › Android」会按你手机的品牌给出下面这些步骤，用的是这个品牌自己的菜单名称，也会列出要额外打开的开关：小米、OPPO、vivo、荣耀、华为、三星和 Pixel，其他品牌给通用步骤。
 
-1. On the phone, turn on USB debugging: in Settings › About phone, tap **Build number** 7 times, then turn on **USB debugging** in Settings › System › Developer options. Some brands name these menus a little differently.
-2. Plug the phone into the computer. When the phone asks whether to allow USB debugging, tap **Allow**. On Android 11 and later you can pair it over Wi-Fi instead, from **Add phone** ([when it fails](#when-pairing-over-wi-fi-fails)). Android 10 has no Wireless debugging: once it is plugged in, **Use Wi-Fi instead…** moves it to Wi-Fi ([below](#phones)).
-3. Pinky offers to install its app for the phone, Pinky on the phone (it shows there as Pinky), which makes reading the screen many times faster and lets Pinky type in any language. The phone may ask you to allow the install once.
+1. 在手机上打开 USB 调试：在「设置 › 关于手机」里连续点「版本号」7 次，然后在「设置 › 系统 › 开发者选项」里打开「USB 调试」。有些品牌的菜单名称略有不同。
+2. 把手机插到电脑上。手机问是否允许 USB 调试时，点「允许」。Android 11 及以上也可以在「添加手机」里改用 Wi-Fi 配对（[不成功时](#通过-wi-fi-配对不成功时)）。Android 10 没有「无线调试」：插上线后，用「改用 Wi-Fi 连接…」就能换成 Wi-Fi（[见下文](#手机)）。
+3. Pinky 会提出给手机装上它的应用，也就是手机上的 Pinky（在手机上显示为 Pinky），能让读屏快很多倍，还能让 Pinky 输入任何语言。手机可能会让你允许安装一次。
 
-Each phone has a **Checkup**, in the ··· menu under its mirror, that lists what works and how to fix what doesn't, such as a Xiaomi's USB debugging (Security settings) switch.
+每台手机都有「体检」，在投屏下方的 ··· 菜单里。它会列出哪些能用、没通过的怎么改，比如小米的「USB 调试（安全设置）」开关。
 
-Over Wi-Fi, Pinky makes sure the phone that answers is yours: it leaves a mark on each phone it sets up, which only the phone's debugging connection can read, and checks it whenever adb connects the phone, so another device on the network can't answer in its place. A phone connected over Wireless debugging that Pinky hasn't used, by another tool for example, shows as found on Wi-Fi, and Pinky leaves it alone until you choose **Use**. If a phone's page says **This may not be …** after you reset the phone or set it up again yourself, choose **Trust this phone…** there, or plug it in once.
+通过 Wi-Fi 时，Pinky 会确认应答的是你的手机：它在准备好的每台手机上留下一个标记，只有通过手机的调试连接才能读到，adb 每次连上手机时都会核对，网络上的其他设备没法冒充它。通过「无线调试」连着、但 Pinky 没用过的手机（比如别的工具连上的）会显示为「在 Wi-Fi 上发现」，在你选择「使用」之前 Pinky 不会碰它。如果你自己重置过手机或重新设置过它，之后手机页面显示「这可能不是 …」，就在那里选「信任这台手机…」，或者插一次线。
 
-Taking the phone out? With Tailscale, Pinky reaches it away from home too ([how](#phones-away-from-home)).
+要带手机出门？装上 Tailscale 后，Pinky 在外面也能连到它（[怎么做](#不在家里的手机)）。
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="assets/readme/add-android.png" width="100%" alt="Add phone › Android with a Xiaomi picked: where to turn on Developer options, and the three USB debugging switches"><br><sub><b>Add phone › Android</b>, with a Xiaomi picked.</sub></td>
-<td width="50%" valign="top"><img src="assets/readme/checkup.png" width="100%" alt="A Redmi's checkup: adb, the connection and debugging pass; Pinky on the phone and tapping need fixing, with the steps"><br><sub>A Redmi's <b>Checkup</b>, with two things to fix.</sub></td>
+<td width="50%" valign="top"><img src="assets/readme/add-android-zh.png" width="100%" alt="选了小米的「添加手机 › Android」：在哪里打开开发者选项，以及要打开的三个 USB 调试开关"><br><sub>「添加手机 › Android」，选了小米。</sub></td>
+<td width="50%" valign="top"><img src="assets/readme/checkup-zh.png" width="100%" alt="一台 Redmi 的体检：adb、连接和调试都通过了，手机上的 Pinky 和点按输入要处理，并给出了步骤"><br><sub>一台 Redmi 的「体检」，有两项要处理。</sub></td>
 </tr>
 </table>
 
-#### Android tools
+#### Android 工具
 
-Pinky brings its own adb, the tool it reaches Android phones with, built from Android's source, so nothing else needs installing. When the computer has Android's platform tools already, from Android Studio, Homebrew or the system's packages, Pinky uses those, and shares their adb server with Android Studio and other tools. When Pinky quits, it stops the adb it brought, unless another app such as Android Studio is using it; Settings › Advanced › **Stop adb when Pinky quits** turns that off. An adb you installed keeps running.
+Pinky 自带 adb，这是它连接 Android 手机用的工具，从 Android 源码构建，所以不用另装任何东西。如果电脑上已经有 Android 的 platform tools（来自 Android Studio、Homebrew 或系统的软件包），Pinky 会用它们，并和 Android Studio 等工具共用同一个 adb 服务。退出 Pinky 时，它会停止自带的 adb，除非 Android Studio 等其他应用正在使用；在「设置 › 高级 › 退出 Pinky 时停止 adb」里可以关掉。你自己安装的 adb 会继续运行。
 
-#### USB on Windows and Linux
+#### Windows 和 Linux 上的 USB
 
-- **Windows:** the phone's USB debugging needs a driver. Windows installs one by itself for many phones; when it has none, Pinky lists the phone as needing setup and says which driver to install: the [Google USB Driver](https://developer.android.com/studio/run/win-usb) for Pixels, [Samsung's](https://developer.samsung.com/android-usb-driver) for Samsung phones, the [phone maker's](https://developer.android.com/studio/run/oem-usb) for others. Unplug the phone and plug it in again afterwards.
-- **Linux:** the computer must let Pinky open the phone's USB device, which takes udev rules for Android phones: `sudo apt install android-sdk-platform-tools-common` on Debian and Ubuntu, `android-udev` on Arch, `android-tools` on Fedora. You may also need to be in the `plugdev` group. Then plug the phone in again. Pinky says so when they are missing.
+- **Windows**：手机的 USB 调试需要驱动。很多手机 Windows 会自动装好驱动；没有的话，Pinky 会把这台手机标成需要设置，并告诉你装哪个驱动：Pixel 装 [Google USB 驱动](https://developer.android.com/studio/run/win-usb)，三星手机装[三星的驱动](https://developer.samsung.com/android-usb-driver)，其他手机装[手机厂商的驱动](https://developer.android.com/studio/run/oem-usb)。装好后拔下手机再插上。
+- **Linux**：电脑要允许 Pinky 打开手机的 USB 设备，这需要 Android 手机的 udev 规则：Debian 和 Ubuntu 上运行 `sudo apt install android-sdk-platform-tools-common`，Arch 上装 `android-udev`，Fedora 上装 `android-tools`。可能还要把自己加进 `plugdev` 组。然后重新插一下手机。缺这些时 Pinky 会提示。
 
-#### When pairing over Wi-Fi fails
+#### 通过 Wi-Fi 配对不成功时
 
-When a phone works on the cable but **Pair over Wi-Fi** does not finish, the pairing page says within half a minute what Pinky sees:
+手机插线能用，但「通过 Wi-Fi 配对」一直完成不了时，配对页面会在半分钟内说明 Pinky 看到了什么：
 
-- **The phone hasn't shown up on the network yet:** check that Wireless debugging is on and that the phone is on the same Wi-Fi as the computer. Guest Wi-Fi, routers with AP (client) isolation and many office networks keep devices from finding each other. There, choose **Pair with a code instead**: on the phone, tap **Pair device with pairing code** and enter the IP address and port and the six-digit code it shows, which change each time that dialog opens. Pinky then needs no search to pair; if it still cannot find the phone afterwards, it asks for the IP address and port at the top of Wireless debugging (not the pairing dialog's) and connects there. If it cannot reach the phone at those addresses either, the network keeps its devices apart: use a Wi-Fi where they can reach each other, such as your home network rather than its guest network, or the cable.
-- **Pinky isn't allowed to look for phones on this network:** on a Mac, Pinky needs Local Network access, and macOS gives no error without it: the search just finds nothing. Choose **Open Local Network settings**, turn on Pinky under System Settings › Privacy & Security › Local Network and try again (if macOS asks whether Pinky may find devices on your local network, click **Allow**). On a Mac, a phone's **Checkup** shows this too, under **Local network**. On Windows and Linux, a firewall can block the search the same way: let Pinky use the local network, or pair with a code.
-- **Pinky can't look for phones on this network:** check that the computer is connected to Wi-Fi or Ethernet.
-- **The phone showed up, but pairing hasn't finished:** if the phone shows an error or went back to Wireless debugging, scan the code again, or pair with a code.
+- 「手机还没有出现在网络上」：确认手机已开启「无线调试」，并且和电脑连着同一个 Wi-Fi。访客 Wi-Fi、开了 AP 隔离（客户端隔离）的路由器和许多办公网络会阻止设备互相发现。遇到这种情况，选「改用配对码」：在手机上点按「使用配对码配对设备」，输入它显示的 IP 地址、端口和 6 位配对码，每次打开这个对话框它们都会变。这样配对时 Pinky 不需要在网络上查找手机；如果配对后仍然找不到手机，Pinky 会让你输入「无线调试」页面顶部的 IP 地址和端口（不是配对对话框里的），再通过它连接。如果这些地址也连不上手机，说明这个网络把设备彼此隔开了：换一个设备之间能互相连通的 Wi-Fi（比如家里的主网络，而不是它的访客网络），或者用数据线。
+- 「Pinky 没有权限在这个网络上查找手机」：在 Mac 上，Pinky 需要「本地网络」权限，而没有权限时 macOS 不会报错，只是什么都找不到。点「打开“本地网络”设置」，在「系统设置 › 隐私与安全性 › 本地网络」中打开 Pinky，然后重试（如果 macOS 询问是否允许 Pinky 查找本地网络上的设备，点「允许」）。在 Mac 上，手机的「体检」也会在「本地网络」一项里显示这个问题。在 Windows 和 Linux 上，防火墙也可能这样挡住查找：请允许 Pinky 使用本地网络，或者改用配对码。
+- 「Pinky 无法在这个网络上查找手机」：确认电脑已连接 Wi-Fi 或以太网。
+- 「已找到手机，但配对还没有完成」：如果手机显示错误或已回到「无线调试」页面，请重新扫描二维码，或者改用配对码。
 
-When pairing stops with an error, the page says what adb reported:
+配对中途报错时，页面会说明 adb 报告了什么：
 
-- **The phone ended the pairing before it finished** (QR code): the phone left its scanning screen, changed Wi-Fi, or something between it and the computer cut the connection; adb cannot tell which. Keep the phone on the scanning screen and try again, or choose **Pair with a code instead** next to the message.
-- **The phone didn't accept the pairing** (pairing code): a wrong code, or a port that is not the pairing dialog's. The address at the top of Wireless debugging is for connecting, not pairing, and adb answers the same way for both mistakes.
-- **Nothing at that address is waiting to pair** or **The phone stopped waiting to pair:** the pairing dialog or the scanning screen closed, or the port is wrong. Open it again and use what it shows now.
-- **Couldn't reach the phone at that address** or **Pinky couldn't connect to it:** the network keeps the computer and the phone apart, as above; a VPN or firewall on the computer can too.
-- **The adb server running on this computer is too old:** another program started an adb older than platform-tools 30. Quit it, or update it, and Pinky starts its own.
+- 「配对还没完成，手机就结束了」（二维码）：手机离开了扫码界面、换了 Wi-Fi，或者电脑和手机之间有东西断开了连接；adb 分辨不出是哪一种。让手机停留在扫码界面后重试，或者点提示旁边的「改用配对码」。
+- 「手机没有接受这次配对」（配对码）：配对码不对，或者端口不是配对对话框里的。「无线调试」页面顶部的地址用来连接，不用来配对，而 adb 对这两种错误的回答一模一样。
+- 「这个地址上没有在等待配对的设备」或「手机已不再等待配对」：配对对话框或扫码界面已经关闭，或者端口不对。重新打开，按它现在显示的内容操作。
+- 「无法通过这个地址连接手机」或「Pinky 连不上它」：网络把电脑和手机隔开了，情况同上；电脑上的 VPN 或防火墙也会这样。
+- 「这台电脑上运行的 adb 服务版本太旧」：别的程序启动了比 platform-tools 30 更旧的 adb。退出它或更新它，Pinky 就会启动自己的。
 
-Pinky writes adb's own words to its log, which **Help › Send Feedback…** attaches with the diagnostics.
+Pinky 会把 adb 的原话写进日志，「帮助 › 发送反馈…」会把它连同诊断信息一起附上。
 
-Pairing over Wi-Fi needs Android 11 or later; an Android 10 phone moves to Wi-Fi from the cable instead (**Use Wi-Fi instead…**, [below](#phones)). Up to Android 16, Wireless debugging turns itself off when the phone leaves the Wi-Fi network, even for another access point of it, or restarts: turn it on again, or pair again from **Add phone**.
+通过 Wi-Fi 配对需要 Android 11 或更高版本；Android 10 的手机要先插线，再用「改用 Wi-Fi 连接…」换成 Wi-Fi（[见下文](#手机)）。在 Android 16 及更早的版本上，手机离开所连的 Wi-Fi（哪怕只是切到同一网络的另一个接入点）或重启后，「无线调试」会自己关闭：请重新打开，或在「添加手机」中重新配对。
 
 #### iPhone
 
-Pinky prepares an iPhone itself; **Add phone › iPhone** walks you through it.
+Pinky 会自己准备好 iPhone，「添加手机 › iPhone」会一步步带你操作。
 
-1. Plug the iPhone into the computer, unlock it, tap **Trust** and enter its passcode. On Windows, install Apple Devices from the Microsoft Store (or iTunes) first; on Linux, the `usbmuxd` package. Add phone says when they are missing.
-2. On the iPhone, turn on **Developer Mode** in Settings › Privacy & Security: Pinky makes the switch appear there. The iPhone restarts; unlock it, tap **Turn On** and enter the passcode.
-3. Pinky mounts Apple's developer disk image on the iPhone and lists it as ready. An iPhone on iOS 27 keeps the image when it restarts; below iOS 27 Pinky mounts it again after each restart, once you unlock the iPhone.
+1. 把 iPhone 插到电脑上，解锁，点「信任」并输入锁屏密码。在 Windows 上要先从 Microsoft Store 装「Apple 设备」（或者 iTunes）；在 Linux 上要装 `usbmuxd` 软件包。缺这些时「添加手机」会提示。
+2. 在 iPhone 上打开「设置 › 隐私与安全性」里的「开发者模式」：这个开关是 Pinky 让它出现的。iPhone 会重启；解锁后点「打开」，再输入锁屏密码。
+3. Pinky 把 Apple 的开发者磁盘映像挂载到 iPhone 上，然后把它列为就绪。iOS 27 的 iPhone 重启后映像还在；iOS 27 以下的 iPhone 每次重启后，只要你解锁，Pinky 都会自己重新挂载。
 
-The developer disk image comes with [Xcode](https://apps.apple.com/app/xcode/id497799835), Apple's free app for developers, and Pinky does not ship it. On a Mac, install Xcode once and open it: Pinky uses the image it installs, and Xcode never has to run again. An iPhone on iOS 27 or later needs the image of Xcode 27 or later: Apple's signing server no longer signs older ones, and Add phone then says which image Pinky used and how to get a newer one. On Windows and Linux, copy `/Library/Developer/DeveloperDiskImages/iOS_DDI` from such a Mac into Pinky's folder ([where](docs/notes/ios.md#preparing-a-phone-without-xcode)). Without either, or when Apple refuses the image Pinky found (Xcode's, or one copied into Pinky's folder), Add phone offers to download the image from a third-party mirror, github.com/doronz88/DeveloperDiskImage (Xcode 27.0 beta 4, 32 MB, kept by the author of pymobiledevice3, not by Apple), only when you click Download; Pinky checks every file against the checksum it expects, and from then on uses it instead of an image Apple refused. On iOS 27 and later, no app gets installed on the iPhone.
+开发者磁盘映像随 [Xcode](https://apps.apple.com/app/xcode/id497799835)（Apple 给开发者的免费应用）提供，Pinky 不自带。在 Mac 上装一次 Xcode 并打开一次：Pinky 会用它装好的映像，之后 Xcode 不用再打开。iOS 27 及以上的 iPhone 需要 Xcode 27 或更新版本的映像：Apple 的签名服务器已不再为更早的映像签名，这时「添加手机」会写明 Pinky 用的是哪个映像，以及怎么换成新的。在 Windows 和 Linux 上，把这样一台 Mac 上的 `/Library/Developer/DeveloperDiskImages/iOS_DDI` 复制到 Pinky 的文件夹里（[放在哪](docs/notes/ios.md#preparing-a-phone-without-xcode)）。两样都没有，或者 Pinky 找到的映像（Xcode 的，或者复制到 Pinky 文件夹里的）被 Apple 拒签时，「添加手机」会提出从第三方镜像 github.com/doronz88/DeveloperDiskImage 下载映像（Xcode 27.0 beta 4，32 MB，由 pymobiledevice3 的作者维护，不是 Apple），只在你点「下载」时才下载；Pinky 会按预期的校验和核对每一个文件，之后就用它代替被 Apple 拒签的映像。iOS 27 及以上，iPhone 上不会装任何应用。
 
-Checked on the iPhone 13 mini (iOS 27.0.1): Pinky mounting Xcode's image itself (in about 1.5 s, after the image had been taken off), keeping the image already on the phone, and that the iPhone keeps the image when it restarts. Not yet tried on a phone: the downloaded image, the Developer Mode switch, iPhones below iOS 27, and pairing an iPhone on Windows. Contributors have used an iPhone and an iPad on iOS 27.2 on Linux (Arch Linux), and an iPhone on iOS 27.2 on Windows 11, on the cable and over Wi-Fi, with the image already on them.
+在 iPhone 13 mini（iOS 27.0.1）上验证过：映像被卸掉后 Pinky 自己挂上 Xcode 的映像（约 1.5 秒），沿用手机上已有的映像，以及 iPhone 重启后映像还在。还没在真机上试过：下载的映像、开发者模式开关、iOS 27 以下的 iPhone，以及在 Windows 上配对 iPhone。贡献者已经在 Linux（Arch Linux）上用 iOS 27.2 的 iPhone 和 iPad、在 Windows 11 上用 iOS 27.2 的 iPhone 跑通了有线和 Wi-Fi 连接，当时手机上已经有映像。
 
-#### iPhones and iPads over Wi-Fi
+#### 通过 Wi-Fi 使用 iPhone 和 iPad
 
-Pinky also uses an iPhone or iPad over Wi-Fi while it is on the same Wi-Fi as the computer, and the computer lists it there, which it does once Wi-Fi connections are on for the phone. Pinky turns them on when you plug the phone in and it trusts the computer: it is the same setting as Finder's **Show this iPhone when on Wi-Fi**, so a phone already set up that way stays as it is. It is on by default; **Settings › Phones › Use iPhones and iPads over Wi-Fi** turns it off, which leaves the phones' setting alone. If a phone doesn't show up on Wi-Fi when you unplug it, its **Checkup** says where it stands under **Wi-Fi**: whether its Wi-Fi connection is on and whether Pinky turned it on, why Pinky couldn't, and whether this computer sees the phone on Wi-Fi.
+iPhone 或 iPad 和电脑在同一个 Wi-Fi 下，并且电脑在 Wi-Fi 上列出了它时，Pinky 也会通过 Wi-Fi 使用它。手机的 Wi-Fi 连接打开后，电脑就会列出它。你插上手机并让它信任这台电脑后，Pinky 会自己打开它的 Wi-Fi 连接：这和在「访达」里勾选在 Wi-Fi 上显示这台 iPhone 的选项（英文为 Show this iPhone when on Wi-Fi）是同一个设置，已经这样设置过的手机保持不变。这项功能默认打开；在「设置 › 手机 › 通过 Wi-Fi 使用 iPhone 和 iPad」里可以关掉，关掉不会改动手机上的这个设置。如果拔掉线后手机没有出现在 Wi-Fi 上，它的「体检」会在「Wi-Fi」一项里说明卡在哪一步：Wi-Fi 连接有没有打开、是不是 Pinky 打开的、没能打开的原因，以及这台电脑在 Wi-Fi 上能不能看到它。
 
-- An iPhone or iPad Pinky has used keeps working when you unplug it, as the same phone with its settings: Pinky moves it to Wi-Fi by itself, and back to the cable when you plug it in, and an agent's task goes on; its calls wait a few seconds meanwhile.
-- One Pinky has not used, such as a family member's iPad paired with this computer, shows as **Found on Wi-Fi**. Pinky reads its name, model and iOS version and does nothing else, and agents don't see it, until you choose **Use**, which sets it up over Wi-Fi, or **Ignore**, which keeps it off the list until you plug it in.
-- A locked iPhone or iPad on Wi-Fi shows as **Locked on Wi-Fi**, and Pinky connects to it once you unlock it: while it sleeps it drops off the network every minute or so, and connecting to it then lights its screen.
-- Setting one up over Wi-Fi: trusting the computer needs the cable, and so does making the Developer Mode switch appear while it is hidden (on a phone used with Xcode it shows already). Turning Developer Mode on happens on the phone, and Pinky mounts the developer disk image over Wi-Fi too, in about 9 s instead of 1.5 s. **Add phone › iPhone** says which step needs the cable.
-- Over Wi-Fi, Pinky talks only to the phone it paired with: it checks the certificate the phone got when it first trusted this computer, so another device on the network can't answer in its place. Below iOS 27, the connection to WebDriverAgent in Pinky on the iPhone isn't encrypted, so there it is only as safe as the Wi-Fi.
+- Pinky 用过的 iPhone 或 iPad 拔掉线后仍可继续使用，还是同一台手机、同样的设置：Pinky 会自己把它切到 Wi-Fi，插回线时再切回有线，Agent 的任务会继续；切换期间它的调用会等几秒。
+- Pinky 没用过的，比如家人和这台电脑配对过的 iPad，会显示为「在 Wi-Fi 上发现」。在你选择「使用」（Pinky 会通过 Wi-Fi 完成准备）或「忽略」（插上线之前它都不会再出现在列表里）之前，Pinky 只读取它的名字、型号和 iOS 版本，不做任何其他事，Agent 也看不到它。
+- 锁定的 iPhone 或 iPad 在 Wi-Fi 上会显示为「已锁定（Wi-Fi）」，你解锁后 Pinky 才会连接它：它休眠时大约每分钟都会从网络上掉线一次，这时去连接会点亮它的屏幕。
+- 通过 Wi-Fi 准备手机：信任这台电脑需要插线；开发者模式开关还没显示出来时，让它出现也需要插线（用过 Xcode 的手机上它已经显示了）。打开开发者模式是在手机上完成的，挂载开发者磁盘映像也可以通过 Wi-Fi 完成，约 9 秒（有线约 1.5 秒）。「添加手机 › iPhone」会写明哪一步需要插线。
+- 通过 Wi-Fi 时，Pinky 只和配对过的那台手机通信：它会核对手机第一次信任这台电脑时拿到的证书，网络上的其他设备没法冒充它。iOS 27 以下，到 iPhone 上的 Pinky 里 WebDriverAgent 的连接不加密，那时的安全取决于 Wi-Fi 本身。
 
-Over Wi-Fi each step is slower than on the cable, screenshots most of all. Measured on an iPad Pro 11-inch (3rd generation, iPadOS 27.0.1), Wi-Fi against the cable: a swipe shows on screen after 80 to 210 ms (60 to 90 ms), the home screen reads in 0.6 to 2.6 s (0.5 to 0.6 s), a screenshot takes 5 s (1 s), and 0.2 % of the video's packets were lost (none). Unplugging moved a running task to Wi-Fi in about 5 s, and plugging in moved it back in 2 to 6 s ([details](docs/notes/ios.md#wi-fi)).
+通过 Wi-Fi 时每一步都比有线慢，截图最明显。在 iPad Pro 11 英寸（第三代，iPadOS 27.0.1）上实测，Wi-Fi 对比有线：滑动后 80 到 210 毫秒画面出现变化（有线 60 到 90 毫秒），读一次主屏幕 0.6 到 2.6 秒（0.5 到 0.6 秒），截一张图 5 秒（1 秒），视频丢包 0.2%（有线为 0）。拔掉线后，正在运行的任务约 5 秒切到 Wi-Fi；插回线后 2 到 6 秒切回有线（[详情](docs/notes/ios.md#wi-fi)）。
 
-On a Mac, the system's device service, usbmuxd, can lose an iPhone on Wi-Fi after its connection broke once (its Wi-Fi turned off and on, say), and not look for it again for up to about an hour; Finder loses it too. Pinky notices when a phone you use is on the network but no longer listed, shows it as **Lost on Wi-Fi**, and offers **Restart device service…** on its page: after you confirm, macOS asks for an administrator's password, and every iPhone and iPad, also on a cable, disconnects for a second or two. `sudo killall usbmuxd` in Terminal does the same. Only someone at the computer can do it, so when an agent's task waits for such a phone, Pinky puts the restart in **Needs you** and sends a notification, and tells the agent not to wait for it when nobody is there. Right after you unplug a phone it says so within about 10 seconds; it waits a minute otherwise, as a phone that wakes comes back by itself. A phone you unplug that this computer doesn't see on Wi-Fi at all shows as **Not seen on Wi-Fi**, with what may hide it: it's asleep, on another network or one that keeps devices apart (guest networks, some routers), a VPN, or Pinky not allowed on the local network. If this Mac is on the iPhone's own Personal Hotspot, usbmuxd doesn't reach that iPhone over the network, and restarting it doesn't help, so Pinky connects to the iPhone over the hotspot by itself. Only if the iPhone doesn't answer there either does Pinky show it as **Lost on its hotspot**, without the restart, and say to plug it in with a cable or to connect the Mac and the iPhone to the same other Wi-Fi network.
+在 Mac 上，系统的设备服务 usbmuxd 在和 Wi-Fi 上的 iPhone 的连接断过一次之后（比如手机的 Wi-Fi 关了又开），可能会把它弄丢，最长约一小时都不再找它，「访达」里也看不到。Pinky 发现你用的手机明明在网络上却不再被列出时，会显示「Wi-Fi 上找不到」，并在它的页面上提供「重启设备服务…」：你确认后，macOS 会要求输入管理员密码，所有 iPhone 和 iPad（包括插着线的）都会断开一两秒。在「终端」里运行 `sudo killall usbmuxd` 效果相同。这一步只有坐在电脑前的人才能做，所以当智能体的任务在等这样一台手机时，Pinky 会把重启按钮放进「待你处理」并发一条通知，同时告诉智能体：没人在电脑前就别等了。刚拔线的手机，Pinky 大约 10 秒内就会给出提示；其他情况下会等一分钟，因为熄屏后醒来的手机会自己回来。拔线后这台电脑在 Wi-Fi 上完全看不到的手机，会显示「Wi-Fi 上看不到」，并说明可能的原因：手机熄屏了、连的是另一个网络或者网络会把设备互相隔开（访客网络、一些路由器）、开着 VPN，或者 Pinky 没有「本地网络」权限。如果这台 Mac 连的是这台 iPhone 自己的「个人热点」，usbmuxd 无法通过网络连到这台 iPhone，重启它也没用，所以 Pinky 会自己通过热点连接这台 iPhone。只有在 iPhone 通过热点也没有应答时，Pinky 才会把手机显示为「个人热点上找不到」，不提供重启，并提示用线插上，或者让 Mac 和 iPhone 都连到同一个 Wi-Fi，不要用它的热点。
 
-To skip the password, turn on **Restart device service without a password** in **Settings › Phones** (it shows on a Mac while Pinky uses iPhones over Wi-Fi). Pinky asks for the administrator password once, to add a rule, `/etc/sudoers.d/pinky-usbmuxd`, that lets your account run exactly `/usr/bin/killall usbmuxd` as root without a password and nothing else; it checks the rule with `visudo` before putting it in place. From then on **Restart device service…** asks for no password, and when usbmuxd loses a phone an agent's task uses, Pinky restarts it by itself: at most once every 5 minutes, not while a phone is in the middle of an action, and it tells the agent it did. If a restart doesn't bring the phone back, Pinky doesn't restart the service by itself for that phone again until usbmuxd lists it once more, and tells the agent that only a person can help; **Restart device service…** still works. Turning the switch off removes the rule, asking for the password once more.
+不想每次输密码的话，可以在「设置 › 手机」里打开「免密码重启设备服务」（在 Mac 上通过 Wi-Fi 使用 iPhone 时才显示）。Pinky 会要求输入一次管理员密码，添加一条规则 `/etc/sudoers.d/pinky-usbmuxd`：只允许你的账户以 root 身份免密码运行 `/usr/bin/killall usbmuxd` 这一条命令，别的都不行；放进去之前会先用 `visudo` 检查。之后点「重启设备服务…」不再要密码；智能体的任务正在用的手机被 usbmuxd 弄丢时，Pinky 也会自己重启它：最多每 5 分钟一次，不会在手机执行操作的过程中重启，并且会告诉智能体它重启过。如果重启之后手机还是没回来，Pinky 不会再为这台手机自己重启这个服务，直到 usbmuxd 再次列出它，并告诉智能体只能请人来处理；「重启设备服务…」照常可用。关掉这个开关会删除这条规则，同样要输入一次密码。
 
-On Linux and Windows, the system's device service does not list iPhones and iPads on Wi-Fi by itself: on Linux (the `usbmuxd` package) it lists them only on the cable, and on Windows (Apple Devices or iTunes) only while they are on the cable too. So there Pinky runs a small device service of its own in front of the system's, while it uses phones over Wi-Fi: it finds the phones paired with this computer on the network and connects to them directly, and passes everything about phones on a cable to the system's. All of Pinky's connections to iPhones and iPads go through it then, on the cable too. There is nothing to install or set up for it beyond the system's own (`usbmuxd` on Linux, Apple Devices on Windows). If you run a device service that lists phones on Wi-Fi itself, such as netmuxd, and start Pinky with `USBMUXD_SOCKET_ADDRESS` pointing at it (`unix:///path/to/socket` or `tcp://127.0.0.1:port`), Pinky uses that one instead and runs none of its own.
+在 Linux 和 Windows 上，系统的设备服务不会自己列出 Wi-Fi 上的 iPhone 和 iPad：Linux 上（`usbmuxd` 软件包）只列出插着线的，Windows 上（Apple Devices 或 iTunes）只在手机同时插着线时才列出。所以在这两个系统上，Pinky 通过 Wi-Fi 使用手机时，会在系统的设备服务前面运行一个自己的小设备服务：它在网络上找到和这台电脑配对过的手机，直接连过去，插线手机的事都交给系统的设备服务。这时 Pinky 和 iPhone、iPad 之间的所有连接都经过它，插着线的也一样。除了系统自带的（Linux 上是 `usbmuxd`，Windows 上是 Apple Devices），不用另外安装或设置什么。如果你运行了一个自己就能列出 Wi-Fi 上手机的设备服务（比如 netmuxd），并带上指向它的 `USBMUXD_SOCKET_ADDRESS`（`unix:///socket/路径` 或 `tcp://127.0.0.1:端口`）启动 Pinky，Pinky 就用它，不再运行自己的。
 
-While Pinky opens a phone, or moves it between the cable and Wi-Fi, it shows **Connecting** or **Moving to Wi-Fi** rather than offline. Over Wi-Fi Pinky reads text from the live picture rather than from screenshots, which take about 5 s there. An iPhone or iPad without a passcode never reads as locked, so after it has dropped off the network to sleep, Pinky connects to it only once it has been back for 30 seconds.
+Pinky 打开手机、或者在有线和 Wi-Fi 之间切换时，会显示「正在连接」或「正在切换到 Wi-Fi」，而不是离线。通过 Wi-Fi 时，Pinky 从实时画面识别文字，不再用截图（Wi-Fi 下截一张图约 5 秒）。没设锁屏密码的 iPhone 或 iPad 读不出“已锁定”，所以它休眠掉线后再出现时，Pinky 要等它连续在线 30 秒才连接。
 
-#### iPhones on iOS 17.4 to 26
+#### iOS 17.4 到 26 的 iPhone
 
-On iOS 17.4 to 26, an iPhone takes taps and typing from a computer through an app on the phone that hosts WebDriverAgent: Pinky on the iPhone, Pinky's own app, which you install once from a Mac with Xcode, signed with your Apple ID: plug the iPhone in and click **Install Pinky on the iPhone** on its page in Pinky (or in Add phone › Try an older iPhone), or run `pinkyctl helper install` in Terminal. Either builds it, signs it and installs it, and Pinky's window shows each step and asks you to unlock the phone when Xcode waits for it ([how](docs/notes/ios.md#installing-pinky-on-the-iphone)). While Pinky on the computer uses the phone, the app says so on the iPhone. Pinky Helper, the app Pinky installed for this before November 2026, keeps working, and Pinky still installs it when Pinky on the iPhone can't be built (`pinkyctl helper install --helper-only` asks for it). With a free Apple ID it has to be installed again every 7 days: two days before, the phone's page and its checkup remind you, with **Install again**, and once it has run out the phone shows as needing setup and says why ([how to install it again](docs/notes/ios.md#when-the-signature-of-pinky-on-the-iphone-runs-out)). Pinky Helper has been tried on an iPhone XS Max on iOS 18.7.11, on Windows, over its cable and Wi-Fi; Pinky on the iPhone in its place has been installed over Pinky Helper on an iPhone 13 mini on iOS 27.0.1, where the computer started and stopped its testing service; not yet on iOS 17.4 to 26. Without it, Pinky can only show and read the screen (on a Mac) and open apps: no taps, swipes or typing.
+iOS 17.4 到 26 的 iPhone 通过手机上一个运行 WebDriverAgent 的应用接收来自电脑的点按和输入：iPhone 上的 Pinky，也就是 Pinky 自己的 App，要在装有 Xcode 的 Mac 上用你自己的 Apple ID 签名并安装一次：插上 iPhone，在 Pinky 里它的页面上点「安装 iPhone 上的 Pinky」（或者在「添加手机 › 连接旧款 iPhone」里点），或者在「终端」运行 `pinkyctl helper install`。两种方式都会构建、签名并装好；在 Pinky 窗口里装时，每一步都会显示出来，Xcode 等手机解锁时也会提醒你（[怎么装](docs/notes/ios.md#installing-pinky-on-the-iphone)）。电脑上的 Pinky 使用这台手机时，iPhone 上的 App 会显示出来。2026 年 11 月之前 Pinky 装的是「Pinky 助手」，它照样能用；构建不了 iPhone 上的 Pinky 时，Pinky 仍会装 Pinky 助手（`pinkyctl helper install --helper-only` 指定装它）。用免费 Apple ID 的话，每 7 天要重新安装一次：到期前两天，手机页面和体检会提醒你，点「重新安装」即可；到期后，手机会显示为「需要设置」并说明原因（[怎么重新安装](docs/notes/ios.md#when-the-signature-of-pinky-on-the-iphone-runs-out)）。Pinky 助手已经在 Windows 上、用一台 iOS 18.7.11 的 iPhone XS Max 试过（有线和 Wi-Fi）；iPhone 上的 Pinky 已在 iOS 27.0.1 的 iPhone 13 mini 上覆盖 Pinky 助手装好，电脑能启动和停止它的测试服务；在 iOS 17.4 到 26 上还没试过。不装它的话，Pinky 只能显示和读取屏幕（限 Mac）、打开 App，不能点按、滑动或输入。
 
-#### iPhones on iOS 16 to 17.3
+#### iOS 16 到 17.3 的 iPhone
 
-Connect over USB. On iOS 16, open **Add phone › iPhone** on a Mac with Xcode and click **Install Pinky on the iPhone**. Pinky builds, signs and installs Pinky Helper with your Apple development team. On iOS 17.0 to 17.3, set `USE_IP=127.0.0.1` in the Xcode test scheme before starting the signed WebDriverAgentRunner test. Without this setting, WebDriverAgent can expose control and screen ports to others on the same Wi-Fi. Keep the test running while using Pinky, then stop it in Xcode. This iOS 17.0 to 17.3 path has not yet been tried on a phone. [Setup and how to verify it](docs/notes/ios.md#iphones-on-ios-16-to-173).
+用 USB 连接 iPhone。iOS 16 上，在装有 Xcode 的 Mac 上打开「添加手机 › iPhone」，点击「安装 iPhone 上的 Pinky」。Pinky 会用你的 Apple 开发团队构建、签名并安装 Pinky 助手。iOS 17.0 到 17.3 上，先在 Xcode 的测试方案中设置 `USE_IP=127.0.0.1`，再启动已签名的 WebDriverAgentRunner 测试；否则，同一 Wi-Fi 上的其他人可能连接 WebDriverAgent 的控制和屏幕端口。使用 Pinky 时保持测试运行，用完后在 Xcode 中停止测试。iOS 17.0 到 17.3 尚未在真机上验证。[设置与验证方法](docs/notes/ios.md#iphones-on-ios-16-to-173)。
 
-### 3. Add Pinky to your agent
+### 3. 把 Pinky 接入你的 Agent
 
-In Pinky, open **Settings › Agents** and click **Connect** next to your agent. Pinky finds Claude Code, Claude Desktop, Codex, Cursor, VS Code, Copilot CLI, Windsurf (Devin Desktop) and Gemini CLI on your computer and adds itself to the agent's MCP servers, by the app's own path: with the agent's own command where it has one, such as `claude mcp add`, or in its settings file, which Pinky copies first and changes only in Pinky's entry. It also installs Pinky's agent guide, [SKILL.md](docs/SKILL.md), where the agent reads skills, and keeps it current: when Pinky updates, it rewrites the guide it installed to the new version's. Until an agent is connected, a card in Pinky's sidebar offers to do it, or says where to get one.
+在 Pinky 里打开「设置 › 智能体」，点你的 Agent 旁边的「接入」。Pinky 会在你的电脑上找到 Claude Code、Claude Desktop、Codex、Cursor、VS Code、Copilot CLI、Windsurf（Devin Desktop）和 Gemini CLI，并用应用自身的路径把自己加进 Agent 的 MCP 服务器：Agent 有自己的命令时用它的命令（比如 `claude mcp add`），否则写进它的设置文件，写之前先备份一份，而且只改 Pinky 那一项。它还会把 Pinky 的 Agent 指南 [SKILL.md](docs/SKILL.md) 装到 Agent 读取技能的位置，并让它保持最新：Pinky 更新后，会把装好的指南改写成新版本的内容。在接入 Agent 之前，Pinky 侧栏里会有一张卡片，帮你接入，或者告诉你去哪里获取 Agent。
 
-<p align="center"><img src="assets/readme/agents.png" width="620" alt="Settings › Agents › Connect an agent: Claude Code connected; Claude Desktop, Codex, Cursor and VS Code with Connect buttons"></p>
+<p align="center"><img src="assets/readme/agents-zh.png" width="620" alt="「设置 › 智能体 › 接入智能体」：Claude Code 已接入；Claude Desktop、Codex、Cursor 和 VS Code 旁边是「接入」按钮"></p>
 
-- **Claude Desktop:** Connect opens Pinky's extension in Claude Desktop; click **Install** there. Double-clicking `pinky-<version>.mcpb` from the [release page](https://github.com/DIYgod/pinky/releases/latest) does the same. On Windows, when Claude Desktop isn't set to open these files, as with its Microsoft Store version, Connect shows `Pinky.mcpb` in File Explorer instead, for you to drag into Claude Desktop's **Settings › Extensions**.
-- **Other agents:** **Settings › Agents › Add an agent by hand** shows the command for your copy of Pinky, with buttons that copy it. Add an MCP server (stdio) that runs it. In a JSON config, with the Homebrew cask or a Linux package:
+- **Claude Desktop**：「接入」会在 Claude Desktop 里打开 Pinky 的扩展，在那里点「Install」。双击[发布页](https://github.com/DIYgod/pinky/releases/latest)上的 `pinky-<version>.mcpb` 效果一样。在 Windows 上，如果 Claude Desktop 没有被设为打开这类文件（比如从 Microsoft Store 安装的版本），「接入」会改为在文件资源管理器中显示 `Pinky.mcpb`，请把它拖到 Claude Desktop 的「设置 › 扩展」里。
+- **其他 Agent**：「设置 › 智能体 › 手动添加智能体」会给出适用于你这份 Pinky 的命令，旁边有复制按钮。添加一个运行这条命令的 MCP 服务器（stdio）。用 Homebrew cask 或 Linux 软件包安装时，JSON 配置写成：
 
   ```json
   { "mcpServers": { "pinky": { "command": "pinkyctl", "args": ["mcp"] } } }
   ```
 
-  Claude Code in a terminal: `claude mcp add --scope user pinky -- pinkyctl mcp`. Most agents read the guide from `~/.agents/skills/pinky/SKILL.md`, Claude Code from `~/.claude/skills/pinky/SKILL.md`.
+  Claude Code 在终端里运行：`claude mcp add --scope user pinky -- pinkyctl mcp`。大多数 Agent 从 `~/.agents/skills/pinky/SKILL.md` 读取指南，Claude Code 从 `~/.claude/skills/pinky/SKILL.md` 读取。
 
-The command is `pinkyctl`, not `pinky`: many computers already have another program named `pinky`. An agent on another computer or in a container can connect over HTTP instead ([how](docs/mcp.md#over-http)). [docs/mcp.md](docs/mcp.md#connecting-an-agent) says what Connect changes for each agent.
+命令是 `pinkyctl` 而不是 `pinky`：很多电脑上已经有另一个叫 `pinky` 的程序。另一台电脑上或容器里的 Agent 可以改用 HTTP 连接（[怎么连](docs/mcp.md#over-http)）。「接入」对每个 Agent 具体改了什么，见 [docs/mcp.md](docs/mcp.md#connecting-an-agent)。
 
-### 4. Try it
+### 4. 试一试
 
-Ask the agent to do something on your phone, for example "Open Messages on my phone and tell Sam I'm running late." The first time an agent connects, Pinky asks whether to allow it and what it may do. Payments wait for your click in Pinky's window; in Settings › Safety you can have sends, deletions and more wait too.
+让 Agent 在你的手机上做点什么，比如「打开手机上的短信，告诉 Sam 我要晚点到」。Agent 第一次连接时，Pinky 会问你是否允许，以及允许它做什么。付款会在 Pinky 的窗口里等你点头；在「设置 › 安全」里，还可以让发送、删除等操作也先问你。
 
-No phone at hand? Start an iOS Simulator or an Android emulator in **Add phone › Virtual phone** ([below](#phones)). Or quit Pinky and start it with two scripted demo phones (a payment to approve, a blocked banking app, a password field): `/Applications/Pinky.app/Contents/MacOS/Pinky --fake` on a Mac, `pinkyctl --fake` on Linux, or `& "$env:LOCALAPPDATA\Programs\Pinky\Pinky.exe" --fake` in PowerShell on Windows.
+手边没有手机？在「添加手机 › 虚拟手机」里启动一台 iOS 模拟器或 Android 模拟器（[见下文](#手机)）。也可以退出 Pinky，再用两台脚本模拟的演示手机启动它（有一笔待批准的付款、一个被屏蔽的银行 App 和一个密码框）：Mac 上运行 `/Applications/Pinky.app/Contents/MacOS/Pinky --fake`，Linux 上运行 `pinkyctl --fake`，Windows 上在 PowerShell 里运行 `& "$env:LOCALAPPDATA\Programs\Pinky\Pinky.exe" --fake`。
 
-## Using Pinky
+## 使用 Pinky
 
-### Phones
+### 手机
 
-- **Android:** connected over USB or Wi-Fi ([above](#android)). Pinky works over adb and a bundled scrcpy server. Pinky on the phone, Pinky's Android app, which ships with Pinky, reads the screen in about 70 ms instead of 2 s and types any language without the clipboard: the phone's page offers to install it (the phone may ask you to allow it once). Its accessibility service is on only while an agent works on the phone, as banking apps refuse to run next to one ([why](#faq)). On Android 13 and later, agents work on a background display, so the phone's own screen can stay off and locked. When an agent hands the phone over to you, Pinky first brings its apps to the phone's own screen, where you can do what it asks (confirm an install, sign in, enter a code) and where the rest of the task goes on. Text that an app draws without describing it to the accessibility tree, as in mini-programs and other web pages inside super-apps, games and maps, is read from the screen's pixels (OCR) on macOS and Windows, so agents can read it and tap it. Pinky reads a blocked app this way only once you allow it for the task, never a locked phone, and keeps no picture.
-- **Wi-Fi on Android 10:** Android 10 has no Wireless debugging. Plug the phone in and choose **Use Wi-Fi instead…** in the ⋯ menu under its picture (or in Settings › Phones): Pinky has the phone's adb listen on the network (`adb tcpip`, port 5555), connects to it at its Wi-Fi address and says when you can unplug it. It connects again by itself when the phone is back on the network, also at a new address. Pinky on another computer on the same network, such as a virtual machine without USB, can connect to it too, with **Add phone › Android › Connect by IP address** at the phone's IP address and port 5555, and connects again by itself from then on. While it is on, any computer on the same network can try to connect to the phone: if the phone asks **Allow USB debugging?** when you are not connecting it yourself, tap **Cancel**, and use it only on Wi-Fi you trust. It lasts until the phone restarts; then plug it in once and choose **Use Wi-Fi again**. **Stop the Wi-Fi connection** in the same menu turns it off ([details](docs/away-from-home.md#wi-fi-without-wireless-debugging)).
-- **iPhone:** connected over USB or Wi-Fi ([above](#iphones-and-ipads-over-wi-fi)) and prepared by Pinky ([above](#iphone)); iPads work the same way. What Pinky can do depends on the iOS version and on how Pinky connects, which you can choose for each iPhone in Settings › Phones (Automatic picks by version, as below):
+- **Android**：通过 USB 或 Wi-Fi 连接（[见上文](#android)）。Pinky 通过 adb 和内置的 scrcpy server 工作。手机上的 Pinky 是它在手机上的应用，随 Pinky 一起提供，读一次屏约 70 毫秒（不装要 2 秒），输入任何语言都不经过剪贴板：手机页面会提出帮你安装（手机可能会让你允许一次）。它的无障碍服务只在 Agent 操作手机时开启，因为银行 App 不肯和这样的服务一起运行（[原因](#常见问题)）。在 Android 13 及以上，Agent 在后台显示器上工作，手机自己的屏幕可以熄屏锁着。Agent 把手机交给你时，Pinky 会先把它的 App 移到手机自己的屏幕上，你在那里完成它要你做的事（确认安装、登录、输入验证码），任务余下的部分也在那里继续。App 画在屏幕上、却没有告诉无障碍树的文字（比如超级 App 里的小程序和其他网页、游戏、地图），在 macOS 和 Windows 上会从屏幕画面里识别出来（OCR），Agent 一样能读到、点到。已屏蔽的应用只有在你为这次任务放行后才会这样识别，锁着的手机从不识别，画面也不会保留。
+- **Android 10 的 Wi-Fi 连接**：Android 10 没有「无线调试」。插上手机后，在手机画面下方的 ⋯ 菜单（或「设置 › 手机」）里选「改用 Wi-Fi 连接…」：Pinky 会让手机的 adb 在网络上监听（`adb tcpip`，5555 端口），再通过手机的 Wi-Fi 地址连上它，并告诉你什么时候可以拔线。手机回到这个网络时会自动重连，地址变了也能找到。同一网络里另一台电脑上的 Pinky（比如插不了 USB 的虚拟机）也能连上它：在「添加手机 › Android › 按 IP 地址连接」里输入手机的 IP 地址和 5555 端口，之后也会自动重连。开着时，同一个网络里的任何电脑都可以尝试连接这台手机：如果不是你自己在连接时手机弹出「允许 USB 调试吗？」，请点「取消」；只在你信任的 Wi-Fi 上使用。这会持续到手机重启；重启后插一次线，再点「重新启用 Wi-Fi 连接」。同一个菜单里的「停止 Wi-Fi 连接」可以关掉它（[详情](docs/away-from-home.md#wi-fi-without-wireless-debugging)）。
+- **iPhone**：通过 USB 或 Wi-Fi 连接（[见上文](#通过-wi-fi-使用-iphone-和-ipad)），由 Pinky 准备好（[见上文](#iphone)）；iPad 也一样。Pinky 能做什么，取决于 iOS 版本和连接方式；连接方式可以在「设置 › 手机」里为每台 iPhone 单独选（「自动」按版本选，见下表）：
 
-  | iOS | How | What works | Tested on |
+  | iOS | 方式 | 能做什么 | 测试过的设备 |
   | --- | --- | --- | --- |
-  | 27 and later | Xcode's Device Hub protocol; nothing installed on the phone | Everything but pinching. Typing pastes the text and puts your clipboard back | iPhone 13 mini, iOS 27.0.1 |
-  | 17.4 and later, with Pinky on the iPhone | Pinky on the iPhone, Pinky's app with WebDriverAgent in it (or Pinky Helper, installed before), installed once on a Mac with Xcode, from Pinky's window or with `pinkyctl helper install` ([how](docs/notes/ios.md#installing-pinky-on-the-iphone)): automatic on iOS 17.4 to 26, your choice on 27 | Everything, and the phone shares no screen, so banking apps that refuse screen sharing keep working (DBS digibank and China Merchants Bank in testing). Slower than Device Hub: a home screen reads in about 7 s instead of under 0.5 s, a tap takes 0.5 to 0.8 s. Now and then iOS asks for the passcode on the phone before it starts. The live picture works on macOS and Windows | With Pinky on the iPhone: installed on an iPhone 13 mini, iOS 27.0.1, its testing service started and stopped from the computer. With Pinky Helper: iPhone 13 mini, iOS 27.0.1, with it chosen; iPhone XS Max, iOS 18.7.11, on Windows: the live picture over its cable and Wi-Fi, and its keys and swipes; iOS 18.5 and 26.5 Simulators |
-  | 17.4 to 26, without it | The developer services alone; nothing installed | Watching (a few frames a second, macOS and Windows), reading the screen (placed by OCR, macOS only) and opening apps and links. No tapping, swiping, typing or Home: the phone offers no input without Pinky on the iPhone | The same services on iOS 27.0.1; not yet on a phone below iOS 27 |
-  | 16 to 17.3 | WebDriverAgent over USB after [setup with Xcode](#iphones-on-ios-16-to-173) | Screen reading, screenshots and input through WebDriverAgent | iPhone 12 Pro, iOS 16.5.1; not yet tried on a phone on iOS 17.0 to 17.3 ([verification notes](docs/notes/ios.md#iphones-on-ios-16-to-173)) |
+  | 27 及以上 | Xcode 的 Device Hub 协议；手机上什么都不装 | 除双指缩放外的全部功能。输入文字时会先粘贴，再把你的剪贴板恢复原样 | iPhone 13 mini，iOS 27.0.1 |
+  | 17.4 及以上，装了 iPhone 上的 Pinky | 内含 WebDriverAgent 的 iPhone 上的 Pinky（或以前装的 Pinky 助手），在装有 Xcode 的 Mac 上从 Pinky 窗口或用 `pinkyctl helper install` 装一次（[怎么装](docs/notes/ios.md#installing-pinky-on-the-iphone)）：iOS 17.4 到 26 自动使用，iOS 27 上由你选 | 全部功能，而且手机不共享屏幕，所以拒绝屏幕共享的银行 App 照常能用（测试中有星展银行 digibank 和招商银行）。比 Device Hub 慢：读一次主屏幕约 7 秒（Device Hub 不到 0.5 秒），点一下要 0.5 到 0.8 秒。它启动前，iOS 偶尔会要求在手机上输入锁屏密码。实时画面在 macOS 和 Windows 上都能用 | 用 iPhone 上的 Pinky：iPhone 13 mini，iOS 27.0.1，已装好，电脑能启动和停止它的测试服务。用 Pinky 助手：iPhone 13 mini，iOS 27.0.1，选了它；iPhone XS Max，iOS 18.7.11，在 Windows 上试过实时画面（有线和 Wi-Fi），以及它的按键和滑动；iOS 18.5 和 26.5 模拟器 |
+  | 17.4 到 26，不装 iPhone 上的 Pinky | 只用开发者服务；什么都不装 | 看画面（每秒几帧，限 macOS 和 Windows）、读屏幕（位置靠 OCR，限 macOS）、打开 App 和链接。不能点按、滑动、输入或回到主屏幕：没有 iPhone 上的 Pinky，手机不接受输入 | 同样的服务在 iOS 27.0.1 上测过；还没在 iOS 27 以下的真机上试过 |
+  | 16 到 17.3 | [借助 Xcode 设置](#ios-16-到-173-的-iphone)，再通过 USB 连接 WebDriverAgent | 通过 WebDriverAgent 读屏、截图和输入 | 已在 iOS 16.5.1 的 iPhone 12 Pro 上验证；iOS 17.0 到 17.3 尚未在真机上验证（[验证记录](docs/notes/ios.md#iphones-on-ios-16-to-173)） |
 
-  Pinky on the iPhone carries Appium's WebDriverAgent and is signed with your own Apple ID. The signature lasts 7 days with a free Apple ID and a year with a paid developer account. Pinky reads on the iPhone when it runs out: two days before, the phone's page and its checkup remind you to install it again (**Install again** in Pinky, or `pinkyctl helper install`, on a Mac with Xcode), and once it has run out the phone shows as needing setup and says why, instead of failing to start it ([how](docs/notes/ios.md#when-the-signature-of-pinky-on-the-iphone-runs-out)).
-- **Screen sharing on iPhone:** while Pinky streams an iPhone's screen, iOS tells apps that the screen is being shared, and some banking apps (DBS digibank and China Merchants Bank among them) refuse to run or warn you. iOS also keeps the camera and microphone from apps then, so the camera shows black and scanning a code fails. It works the other way round too: while an app uses the camera or microphone (a call or FaceTime, Camera, Voice Memos), iOS 27 doesn't let Pinky show the iPhone over Device Hub. Its page then says **Camera or microphone in use** and what to do, and Pinky connects by itself once the call ends or the app closes. A VPN or proxy app on the iPhone that takes all of its traffic can keep the picture from leaving the phone: Pinky then still reads the screen but shows no picture, and taps do nothing. Turn it off on the iPhone. Pinky streams it while the phone's page or tile is open in Pinky, while an agent works on it, and for 30 seconds after; then such apps work again. Over CoreDevice, agents cannot use them. Install Pinky on the iPhone as well, and leave the phone on Automatic (Settings › Phones): tasks use CoreDevice, and Pinky moves a task to Pinky on the iPhone, which shares no screen, when it opens DBS digibank, China Merchants Bank or the Camera, or when the agent asks for it (a scan inside another app, such as WeChat's, needs the agent to ask); the phone goes back to CoreDevice after the task. Or connect the iPhone through Pinky on the iPhone for every task.
-- **Simulators and emulators:** an iOS Simulator (on a Mac with Xcode) or an Android emulator (from Android Studio) can be a phone too. **Add phone › Virtual phone** lists the ones on the computer: **Start** starts one, and once it runs it shows up as a phone, marked Simulator or Emulator; **Shut down** stops it. An Android emulator Pinky starts has no sound, so it never switches a Bluetooth headset to its microphone. Only you start them: agents have no tool for it. The live picture, recordings, approvals and rules work as on a phone. Pinky finds the Android SDK the way Android Studio does (`ANDROID_HOME`, then `ANDROID_SDK_ROOT`, then where Android Studio installs it), and an emulator then works like an Android phone on a cable. For Simulators, Pinky builds Appium's WebDriverAgent with your Xcode the first time: from the source of one release, whose files it checks before building, unsigned and without an Apple ID. That takes 20 seconds to a few minutes, and the build is kept until Xcode changes. Pinky creates no Simulators or emulators and downloads no system images: create them in Xcode (Window › Devices and Simulators) or in Android Studio's Device Manager ([details](docs/notes/ios.md#ios-simulators)).
-- **New Android phones:** Pinky sets up and connects to an Android phone or emulator as soon as it connects to the computer. If you plug in phones or run emulators for other work, turn off **Settings › Phones › Add new Android phones automatically**: a phone or emulator Pinky hasn't used then waits in the list, marked **New phone**, and Pinky leaves it alone (it installs nothing, changes nothing on it and lets no agent use it) until you choose **Use**. Phones Pinky has used before connect as usual, and so do emulators you start or choose in **Add phone › Virtual phone**. **Ignore** takes it off the list until you plug it in again, start the emulator again or restart Pinky; turning the switch back on adds it. The switch is for Android only: iPhones and iPads connect as before ([details](docs/notes/android.md#new-phones-github-issue-355-2026-12-16)).
-- **Locked phones:** Pinky never keeps a phone awake. It wakes the screen before a step; save the phone's PIN in Settings › Phones to unlock it from the computer with Touch ID. Agents never see the PIN. On Android this is checked on AOSP-style lock screens (LineageOS on a Mi 10 Pro, the Android 10, 16 and 17 emulators); the lock screens of Xiaomi, Samsung, OPPO, OnePlus, vivo, Honor and Huawei are only covered by tests made from what is known of them, and where Pinky cannot read the PIN pad with confidence it enters nothing ([details](docs/notes/integration.md#unlocking-other-android-phones)).
-- **Unlock without asking:** for a long task, Pinky can unlock a phone for agents without asking you each time. Turn on **Unlock without asking** for the phone in Settings › Phones or in the ⋯ menu under its picture, pick 1, 4, 8, 12 or 24 hours, and confirm once with Touch ID, Windows Hello or your keyring's password. It is off for every phone at first, and needs the phone's PIN saved and **Unlock from this computer** on in Settings › Safety. Until it ends, when a step of an agent's task (Ask Pinky's too) needs the phone's own screen and finds it locked, Pinky enters the PIN on the lock screen and the task goes on, instead of stopping until you unlock the phone; an agent's `phone_handoff` that only asks you to unlock the phone is answered the same way, at once. Each such unlock, done or failed, is a step of the task in Activity, such as "Unlocked without asking (until 18:30)". It unlocks nothing while no task runs on the phone, while you have taken it over or paused it, while a step waits for your approval, for an agent that may only watch, for a task on a background display, or for a scheduled task that runs at its set time. The choice is per phone, not per agent, as an agent's name is only what it says: every agent you let use the phone, remote agents too, gets it unlocked, never sees the PIN, and still waits for you on risky steps. The PIN stays in Pinky's memory only, never on disk or in the log. The phone is not kept awake: it locks by itself as usual, and the next step that needs it unlocks it again. After a restart, though, the first unlock stays yours: Pinky enters nothing until you have unlocked the phone once, on it or, for an Android phone, from the computer with the unlock card in **Needs you**. While it is on, a strip under the phone's picture says how long is left, with **End**, and Settings › Phones and the ⋯ menu say so too. It ends when the time is up, when you click **End** or turn it off, when Pinky quits (an automatic update waits until it ends), when you turn **Unlock from this computer** off, when you change or remove the phone's PIN, when you remove the phone, and at once when an unlock fails, as when the phone does not accept the PIN: Pinky never enters a refused PIN again, since phones lock themselves, or erase themselves, after repeated wrong PINs, and the unlock card shows in **Needs you** ([details](docs/notes/gateway.md#unlock-without-asking)).
-- **Pinching:** agents pinch to zoom maps, photos and pages in and out, and turn them with two fingers. You can too, on the phone's picture in Pinky: pinch on the trackpad (on Linux, under Wayland only), or drag with Option held (Alt on Windows and Linux), as in Xcode's Simulator, and a second finger moves opposite the pointer across the screen's centre. Like any touch of yours, it pauses the agent. iPhones pinch through Pinky on the iPhone. On iOS 27 left on Automatic, Pinky moves to it for a pinch, an agent's or yours (your first pinch only starts the move, which takes a few seconds), and back afterwards; without it they cannot pinch, and agents are told so.
-- **Dragging:** agents drag with `phone_drag`: press and hold to pick something up, move through the points they name, rest where needed, and let go. They move app icons to another home screen page (resting near the screen's edge turns the page) or into a folder, reorder lists and move sliders. The rules and approvals treat a drag like a swipe, checking what lies under every point the finger touches, and the approval's screenshot draws the whole route. It works on Android and on iPhones through Device Hub or Pinky on the iPhone. Tried on an Android emulator and an iOS Simulator, not yet on a phone.
-- **Files:** on Android, agents copy files between the phone's Pinky folder (`/sdcard/Pinky`, the only place on the phone they may reach) and a folder on the computer, and copying to the phone asks you first. Pictures copied there show in the phone's gallery and photo pickers, so an agent can attach them in a chat app. An agent on another computer cannot reach that folder, so it sends Pinky the file first: small files in the call, larger ones to a one-time link Pinky gives it. Copying the file to the phone then asks you as usual ([details](docs/mcp.md#uploading-a-file)). Not on iPhones.
-- **Screenshots and reports for bug reports:** an agent testing an app can save a screenshot as a file, and, as the task ends, the task's report (its steps with screenshots, as HTML and JSON), to put in a bug report or a pull request. They go into the phone's folder on the computer, on iPhones too, and saving asks nothing, as nothing on the phone changes. They show only what the agent may see: codes covered, nothing of a locked phone or a blocked app, even one you allowed for the task. The task's screen recording covers neither codes nor blocked apps, so it goes to the agent only when you allow it: when the agent exports a recorded task, Pinky asks you whether it gets the recording too (an MP4 next to the report), every time, and no preset or Always allow answers that for you. If you decline or don't answer, the agent gets the report alone. An agent on another computer gets a one-time link for each file ([details](docs/mcp.md#saving-screenshots-and-reports)).
-- **Links:** agents open links with `phone_launch`: web pages, an app's own links (`myapp://…`), and links for calls, texts and email. Before anything opens, Pinky finds the app the phone would open the link in, and treats the link as opening that app and as tapping what it stands for: a blocked app's links stay blocked, links into apps outside the task are refused, and a payment link waits for you like a Pay button. Links that read files on the phone, run code or run shortcuts (`file:`, `content:`, `intent:`, `javascript:`, `data:`, Shortcuts) are always refused, and so is a link the phone would ask you to pick an app for. The approval and Activity name the link and the app. On an iPhone a web link opens in Safari; through Pinky on the iPhone, links need WebDriverAgent 4.11 or later ([details](docs/mcp.md#opening-a-link)).
-- **Apps you build:** agents can install an app from the phone's folder on the computer (an APK, or the split APKs of one app, on Android; an `.ipa` or `.app` development-signed for that iPhone), update it, uninstall it and force-quit it, so a coding agent can put its build on the phone, open it and check it. Installing and uninstalling ask you, with the app's name, id, version and who signed it; **Allow for this task** lets the agent install its next builds of the same app, signed the same way, without asking again, and **More options › Always allow** does so in later tasks too, for that agent and phone, until you take it back in Settings › Safety. A build signed by someone else, or another app, still asks, and uninstalling asks every time. Pinky's own apps, system apps, finance apps, password managers and apps you blocked can't be installed over, uninstalled or stopped ([details](docs/mcp.md#phone_app)).
-- **App logs:** an agent testing an app can read that app's own log lines and crash reports, to see why it failed. The first time in a task, Pinky asks you (**Allow for this task** covers the rest of it, and **More options › Always allow** stops asking for that agent, phone and app until you take it back in Settings › Safety), unless the app is a development build (a debug build on Android, an app Xcode installed on an iPhone). Agents get only that app's lines, never other apps' or the system's, and never the logs of blocked, banking, wallet or password-manager apps, the phone's own apps or Pinky's. History keeps how many lines were read, not the lines. An iPhone keeps no log history Pinky can read, so there Pinky listens from the agent's first read until the task ends ([details](docs/mcp.md#phone_logs)).
-- **Testing an app:** agents can flip the switches developers test with: turn the screen, switch between light and dark appearance, simulate a location, fold a foldable phone closed, half open or open, and open an app in another language and region. These change the phone's settings, so on a real phone you approve them first (**Allow for this task** covers the rest of the task, and **More options › Always allow** stops asking for that agent on that phone until you take it back in Settings › Safety); on emulators and Simulators they go through at once unless you chose to approve more than payments. Pinky puts everything back when the task ends, and leaves alone what you changed yourself meanwhile. Rotation works on Android, on iPhones and iPads on iOS 27, and on older iPhones with Pinky on the iPhone; appearance on Android and on iPhones with Pinky on the iPhone; a simulated location on Android emulators, iOS Simulators and iPhones with Pinky on the iPhone; another language on Android 13 and later and on iPhones; folding on a foldable iPhone such as the iPhone Duo (iOS 27), without Pinky on the iPhone, tried on an iPhone Duo (iOS 27.2) ([details](docs/mcp.md#phone_device)). You can turn the screen yourself too, with **Rotate** in the ⋯ menu under its picture (on an iPhone or iPad below iOS 27, Pinky on the iPhone installed; on iOS 27 agents' pinches move their task to it): like a touch on the picture, it pauses an agent working on the phone's screen, but not one working on a background display. Rotation was tried on a Samsung Galaxy A12 (Android 13), a Pixel 9a (Android 17), an iPhone 12 Pro Max (iOS 18), an iPhone Air (iOS 27), an iPhone Duo (iOS 27.2, without Pinky on the iPhone) and an iPad mini (iPadOS 27); the rest on an Android emulator and an iOS Simulator, not yet on a phone.
-- **A phone in its own window:** **Open in a window** in the phone's ⋯ menu under its picture (also in its right-click menu in the sidebar and on its tile in All phones) opens a window with only the phone's live screen and its keys (Home; Back and Recents on Android), to keep beside your other work as macOS's iPhone Mirroring does, for iPhones, iPads and Android phones alike. You use it as the picture on the phone's page: a click, typing or a scroll there takes over and pauses an agent, and the bar under the screen then shows **Hand back**. The window keeps the screen's shape as you resize it and turns with the phone; it shares the phone's one stream with Pinky's main window, also while that is closed. When the phone is offline, paused or connecting, the window says so, with **Show in Pinky**; it closes when you remove the phone. Opened again, it comes to the front. The pin in its bar, **Keep on top**, keeps it above other apps' windows; it is off at first. The window has no title bar or menu bar, only the screen and the bar under it: drag the window by an empty part of the bar, and close it with **Close**, the × at the end of the bar, or ⌘W (Ctrl+W on Windows and Linux).
-- **Removing a phone:** **Remove this phone…** in the phone's ⋯ menu (also on its page while it is offline, on its tile in All phones, in its right-click menu in the sidebar and in Settings › Phones) takes it off the list and deletes its saved PIN and its settings. Its tasks, screenshots and recordings stay in Activity unless you tick the box to delete them too, and a task running on it stops. A phone on a cable stays off the list while it stays plugged in; unplug it and plug it in again to add it back. A phone on Wi-Fi is disconnected and stays off the list, even when adb connects it again by itself; to add it back, pair it again or use **Connect by IP address** in Add phone, or plug it in. An iPhone or iPad removed on its cable stays off the list until you unplug it and plug it in again; one removed while it was unplugged, over Wi-Fi, comes back as soon as you plug it in. Pinky does not unpair the phone from your computer: its USB or wireless debugging pairing, or the iPhone's trust, stays for other apps ([details](docs/notes/gateway.md#removing-a-phone)).
-- **Pausing a phone:** **Pause connection** in the phone's ⋯ menu (also in its right-click menu in the sidebar and on its tile in All phones) keeps the phone in Pinky but stops its screen stream and Pinky's connection to it: an iPhone's tunnel and WebDriverAgent, an Android phone's scrcpy and its connection to Pinky on the phone. A task on it ends, agents are told it is paused, and Pinky does not reconnect it over Wi-Fi. It stays paused when Pinky restarts. Resume it with **Resume** on its page or **Resume connection** in its right-click menu, or plug it in by cable. A phone paused while plugged in stays paused until you unplug it and plug it in again, so pausing a phone that charges does not undo itself. The phone page's header says when the phone is streaming its screen to Pinky; an iPhone stops 30 seconds after you last look at it or use it. All phones shows an iPhone that no task works on with its last picture rather than live, marked **Not live** (open its page to see it live), so leaving Pinky there does not keep the iPhone awake or sharing its screen ([details](docs/notes/gateway.md#pausing-a-phone)).
-- **Approvals away from the computer:** with the web mirror served through Tailscale (Settings › Phones › Web mirror), turn on **Answer approvals in the browser**, click **Make a link** next to **Add a phone** and open the link on your own phone. The phone makes a passkey for this computer and shows a code; when Settings shows the same code, say which phone the browser is on and click **Allow**. While an agent uses that phone, and for 30 seconds after, the page there answers nothing: whoever drives the phone could tap Allow. The page then lists the steps waiting for you, with the screenshot and what the agent wants to tap, and you tap **Allow** or **Deny** twice there; the second tap asks for Face ID, a fingerprint or the phone's passcode. It answers a payment, a send or an agent's question with **Allow** (this step only) or **Deny**; a new agent, a blocked app and handoffs stay in Pinky's window. No answer within 60 seconds still means no, and the first answer, on the computer or the phone, counts. Pinky forgets the phones you added when it quits ([details](docs/notes/remote-approvals.md)). Tried with fake phones, not yet in Safari on an iPhone.
+  iPhone 上的 Pinky 内含 Appium 的 WebDriverAgent，用你自己的 Apple ID 签名。用免费 Apple ID 签名可以用 7 天，付费开发者账户可以用一年。Pinky 会在 iPhone 上读取签名的到期时间：到期前两天，手机页面和体检会提醒你重新安装（在装有 Xcode 的 Mac 上点 Pinky 里的「重新安装」，或运行 `pinkyctl helper install`）；到期后，手机会显示为「需要设置」并说明原因，而不是启动失败（[怎么重新安装](docs/notes/ios.md#when-the-signature-of-pinky-on-the-iphone-runs-out)）。
+- **iPhone 的屏幕共享**：Pinky 串流 iPhone 的画面时，iOS 会告诉各个 App 屏幕正在共享，有些银行 App（比如星展银行 digibank 和招商银行）会拒绝运行或者发出警告。这时 iOS 也不让 App 使用相机和麦克风，所以相机里是黑的，扫不了码。反过来也一样：有 App 正在使用相机或麦克风时（比如通话、FaceTime、相机、语音备忘录），iOS 27 不让 Pinky 通过 Device Hub 显示这台 iPhone。这时它的页面会显示「相机或麦克风正在使用中」和处理方法，通话结束或那个 App 关掉后，Pinky 会自动连接。iPhone 上如果开着接管全部流量的 VPN 或代理 App，画面可能发不出来：这时 Pinky 仍能读屏幕，但没有画面，点按也没有反应。在 iPhone 上关掉它就好。Pinky 只在这些时候串流：手机页面或卡片在 Pinky 里打开着、有 Agent 在操作它，以及之后的 30 秒；过后这些 App 就恢复正常。通过 CoreDevice 连接时，Agent 用不了这些 App。再装上 iPhone 上的 Pinky，连接方式保持「自动」（「设置 › 手机」）：任务平时走 CoreDevice，打开星展银行 digibank、招商银行或相机时，或者 Agent 要求时（在别的 App 里扫码，比如微信扫一扫，要 Agent 自己要求），Pinky 会把这个任务临时切到不共享屏幕的 iPhone 上的 Pinky，任务结束后再切回 CoreDevice。也可以让这台 iPhone 的所有任务都通过 iPhone 上的 Pinky 连接。
+- **模拟器**：iOS 模拟器（Mac 上要装 Xcode）和 Android 模拟器（来自 Android Studio）也能当手机用。「添加手机 › 虚拟手机」列出这台电脑上的模拟器：点「启动」启动一台，运行起来后它就作为手机出现，标着「模拟器」；点「关闭」关掉它。Pinky 启动的 Android 模拟器没有声音，这样蓝牙耳机不会被切到麦克风模式。只有你能启动模拟器，Agent 没有这个工具。实时画面、录屏、审批和规则都和真机一样。Pinky 像 Android Studio 那样找 Android SDK（先看 `ANDROID_HOME`，再看 `ANDROID_SDK_ROOT`，最后是 Android Studio 默认的安装位置），找到后 Android 模拟器用起来就像一台插着线的 Android 手机。iOS 模拟器第一次用时，Pinky 会用你的 Xcode 构建 Appium 的 WebDriverAgent：源码来自固定的一个版本，构建前先校验文件，不签名，也不需要 Apple ID。这需要 20 秒到几分钟，构建结果一直沿用到 Xcode 更新。Pinky 不会创建模拟器，也不会下载系统映像：请在 Xcode（Window › Devices and Simulators）或 Android Studio 的 Device Manager 里创建（[详情](docs/notes/ios.md#ios-simulators)）。
+- **新的 Android 手机**：Android 手机或模拟器一连上电脑，Pinky 就会为它完成准备并连接。如果你还会为别的工作插手机或开模拟器，可以关掉「设置 › 手机 › 自动添加新的 Android 手机」：之后 Pinky 没用过的手机或模拟器会在列表里标着「新手机」等你，Pinky 不碰它（不安装任何东西、不做改动，也不让 Agent 使用），直到你点「使用」。Pinky 用过的手机照常连接，从「添加手机 › 虚拟手机」启动或选择的模拟器也一样。点「忽略」后，它会从列表里消失，直到你重新插上它、重新启动这台模拟器或重启 Pinky；重新打开这个开关也会把它加回来。这个开关只管 Android，iPhone 和 iPad 照旧连接（[详情](docs/notes/android.md#new-phones-github-issue-355-2026-12-16)）。
+- **锁着的手机**：Pinky 从不让手机一直亮着，只在每一步之前唤醒屏幕。在「设置 › 手机」里保存手机的 PIN 码，就能在电脑上用 Touch ID 解锁。Agent 永远看不到 PIN 码。Android 上，这在 AOSP 风格的锁屏上验证过（Mi 10 Pro 上的 LineageOS，Android 10、16 和 17 模拟器）；小米、三星、OPPO、一加、vivo、荣耀和华为的锁屏只有根据已知信息写的测试覆盖，Pinky 读不准 PIN 码键盘时什么都不会输入（[详情](docs/notes/integration.md#unlocking-other-android-phones)）。
+- **免确认解锁**：任务很长时，可以让 Pinky 替 Agent 解锁手机，不用每次都问你。在「设置 › 手机」或手机画面下方的 ⋯ 菜单里，为这台手机打开「免确认解锁」，选 1、4、8、12 或 24 小时，再用 Touch ID、Windows Hello 或密钥环密码确认一次。每台手机默认都是关的；要打开，得先保存这台手机的 PIN 码，并在「设置 › 安全」里打开「从这台电脑解锁」。在这段时间里，Agent 的任务（包括「交给 Pinky」的任务）有一步要用手机自己的屏幕、却发现手机锁着时，Pinky 会在锁屏上输入 PIN 码，任务接着进行，不用停下来等你解锁；Agent 调用 `phone_handoff` 只是请你解锁时，Pinky 也会当场解锁。每次这样的解锁，不论成败，都作为一步记进这个任务的「活动」，比如「免确认解锁（到 18:30）」。以下情况它不会解锁：手机上没有任务在跑，你接管或暂停了手机，有一步在等你审批，Agent 只有「仅观看」权限，任务在后台显示器上跑，或者是到点自动运行的定时任务。授权按手机给，不按 Agent 给，因为 Agent 的名字只是它自己报的：你允许使用这台手机的每个 Agent（包括远程 Agent）都会触发解锁，但它们看不到 PIN 码，有风险的步骤照样等你审批。PIN 码只留在 Pinky 的内存里，不写硬盘，也不进日志。Pinky 不会让手机一直亮着：手机照常自动锁屏，下一步要用时再解锁。不过手机重启后的第一次解锁仍然由你来完成：在你解锁过一次之前，Pinky 不会输入 PIN 码；你可以直接在手机上解锁，Android 手机也可以用「待你处理」里的解锁卡片从电脑解锁。打开期间，手机画面下方会显示「免确认解锁 · 还剩 3 小时 12 分钟」和「结束」按钮，「设置 › 手机」和 ⋯ 菜单里也会显示剩余时间。它在这些时候结束：时间到，你点「结束」或关掉开关，Pinky 退出（自动更新会等它结束再装），你关掉「从这台电脑解锁」，你修改或删除这台手机的 PIN 码，你移除这台手机；解锁一旦失败（比如手机不接受 PIN 码），也会立刻结束。Pinky 绝不会再输一次被拒的 PIN 码，因为连续输错可能让手机被锁甚至被清空，这时「待你处理」里会出现解锁卡片（[详情](docs/notes/gateway.md#unlock-without-asking)）。
+- **双指缩放**：Agent 可以用两根手指放大、缩小地图、照片和网页，也可以双指旋转它们。你在 Pinky 的手机画面上也可以：在触控板上双指捏合（Linux 上仅限 Wayland），或者像 Xcode 的 Simulator 那样按住 Option（Windows 和 Linux 上是 Alt）拖动，第二根手指会出现在屏幕中心另一侧、和指针相对的位置。和你的其他触摸一样，这会让 Agent 暂停。iPhone 通过 iPhone 上的 Pinky 双指缩放。iOS 27 选「自动」时，无论是 Agent 还是你双指缩放，Pinky 都会换到 iPhone 上的 Pinky（你的第一次捏合只会触发切换，要等几秒），用完再换回来；没装 iPhone 上的 Pinky 时不能双指缩放，Agent 会收到说明。
+- **拖动**：Agent 可以用 `phone_drag` 拖动：先按住把东西拿起来，经过它指定的几个点移动，需要时停一停，再松手。这样就能把 App 图标移到主屏幕的其他页面（在屏幕边缘停一下就会翻页）或文件夹里，也能调整列表顺序、拖动滑块。规则和审批把拖动当作滑动来判断，手指碰到的每个点下面的东西都会检查，审批里的截图会画出整条路线。Android 和 iPhone（通过 Device Hub 或 iPhone 上的 Pinky）都能拖动。已在 Android 模拟器和 iOS 模拟器上试过，还没在真机上试过。
+- **文件**：在 Android 上，Agent 可以在手机的 Pinky 文件夹（`/sdcard/Pinky`，手机上它们唯一能碰到的地方）和电脑上的一个文件夹之间拷贝文件，往手机上拷贝之前会先问你。拷到那里的图片会出现在手机的相册和图片选择器里，Agent 可以在聊天应用里把它发出去。另一台电脑上的 Agent 碰不到电脑上的那个文件夹，所以它会先把文件发给 Pinky：小文件直接放在调用里，大一些的发到 Pinky 给它的一次性链接。之后把文件拷到手机上，照样要你同意（[详情](docs/mcp.md#uploading-a-file)）。iPhone 上没有这个功能。
+- **用于 bug 报告的截图和报告**：测试 App 的 Agent 可以把截图存成文件，也可以在任务结束时保存任务报告（带截图的步骤，HTML 和 JSON 各一份），放进 bug 报告或 pull request。这些文件存在电脑上这台手机的文件夹里，iPhone 也可以；保存不会问你，因为手机上什么都没变。里面只有 Agent 本来就能看到的内容：验证码被遮住，手机锁着或开着被屏蔽的 App 时（包括你在这次任务里允许过的）不会保存。任务的录屏既不遮验证码，也不遮被屏蔽的 App，所以只有你允许，Agent 才拿得到：Agent 导出录过屏的任务时，Pinky 每次都会问你要不要把录屏（报告旁边的一个 MP4）也给它，任何预设和「始终允许」都不会替你答应。你拒绝或没回应，Agent 就只拿到报告。另一台电脑上的 Agent 会为每个文件拿到一个一次性下载链接（[详情](docs/mcp.md#saving-screenshots-and-reports)）。
+- **链接**：Agent 可以用 `phone_launch` 打开链接：网页、App 自己的链接（`myapp://…`），以及打电话、发短信和写邮件的链接。打开之前，Pinky 先找出手机会用哪个 App 打开这个链接，再把它当作打开那个 App、并点了链接所代表的东西来判断：被屏蔽的 App 的链接照样被拦下，任务范围外的 App 的链接会被拒绝，付款链接和付款按钮一样要等你点头。读取手机上的文件、运行代码或运行快捷指令的链接（`file:`、`content:`、`intent:`、`javascript:`、`data:`、快捷指令）一律拒绝，手机会让你挑选用哪个 App 打开的链接也会拒绝。审批和「活动」里会写明链接和打开它的 App。iPhone 上，网页链接在 Safari 里打开；通过 iPhone 上的 Pinky 连接时，需要 WebDriverAgent 4.11 或更新版本（[详情](docs/mcp.md#opening-a-link)）。
+- **你开发的应用**：Agent 可以从电脑上这台手机的文件夹安装应用（Android 上是一个 APK，或同一个应用的一组拆分 APK；iPhone 上是为这台 iPhone 做了开发签名的 `.ipa` 或 `.app`），也可以更新、卸载和强行停止它，写代码的 Agent 就能把自己的构建装到手机上、打开、检查。安装和卸载都会先问你，并写明应用的名称、ID、版本和签名者；选「在此任务中允许」后，同一个应用、同样签名的后续构建会直接安装，不再问你；选「更多选项 › 始终允许」后，这个 Agent 在这台手机上以后的任务里也不再问，直到你在「设置 › 安全」里撤销。换了签名者或换了应用仍会询问，卸载每次都会问。Pinky 自己的应用、系统应用、金融应用、密码管理器和你屏蔽的应用，都不能被覆盖安装、卸载或停止（[详情](docs/mcp.md#phone_app)）。
+- **应用日志**：Agent 在测试某个应用时，可以读这个应用自己的日志和崩溃报告，看看它为什么出错。每个任务里第一次读时，Pinky 会先问你（选「在此任务中允许」，这个任务剩下的时间就不再问；选「更多选项 › 始终允许」，这个 Agent 在这台手机上读这个应用的日志就不再问，直到你在「设置 › 安全」里收回）；如果是开发版（Android 上的 debug 版，iPhone 上用 Xcode 装的应用），就不问。Agent 只拿得到这个应用自己的日志，拿不到别的应用和系统的，也永远读不到被屏蔽的应用、银行和钱包应用、密码管理器、手机自带的应用和 Pinky 自己的日志。历史记录只记下读了多少行，不留日志内容。iPhone 不保留 Pinky 能读到的日志记录，所以在 iPhone 上，Pinky 从 Agent 第一次读开始监听，直到任务结束（[详情](docs/mcp.md#phone_logs)）。
+- **测试 App**：Agent 可以拨动开发者测试时用的开关：旋转屏幕、切换浅色和深色外观、模拟位置、把可折叠手机合上、半折叠或展开，以及用另一种语言和地区打开某个 App。这些都会改动手机的设置，所以在真机上要你先同意（选「在此任务中允许」，这次任务后面的改动就不再问；选「更多选项 › 始终允许」，这个 Agent 在这台手机上改设置就不再问，直到你在「设置 › 安全」里收回）；在模拟器上会直接进行，除非你选了不只在付款前询问。任务结束时 Pinky 会把它们都改回来，期间你自己改过的则保持不动。屏幕方向在 Android、iOS 27 的 iPhone 和 iPad，以及装了 iPhone 上的 Pinky 的较早 iPhone 上可用；外观在 Android 和装了 iPhone 上的 Pinky 的 iPhone 上可用；模拟位置在 Android 模拟器、iOS 模拟器和装了 iPhone 上的 Pinky 的 iPhone 上可用；换语言在 Android 13 及以上和 iPhone 上可用；折叠在 iPhone Duo 这类可折叠 iPhone（iOS 27）上可用，不需要 iPhone 上的 Pinky，已在 iPhone Duo（iOS 27.2）上试过（[详情](docs/mcp.md#phone_device)）。你也可以自己旋转屏幕：手机画面下方 ⋯ 菜单里的「旋转」（iOS 27 以下的 iPhone 和 iPad 要装好 iPhone 上的 Pinky；在 iOS 27 上 Agent 双指缩放时会把任务换到它）。它和在画面上触摸一样，会让正在手机屏幕上工作的 Agent 暂停，在隐藏的第二块屏幕上工作的则不受影响。屏幕方向已在三星 Galaxy A12（Android 13）、Pixel 9a（Android 17）、iPhone 12 Pro Max（iOS 18）、iPhone Air（iOS 27）、iPhone Duo（iOS 27.2，不装 iPhone 上的 Pinky）和 iPad mini（iPadOS 27）上试过，其余的已在 Android 模拟器和 iOS 模拟器上试过，还没在真机上试过。
+- **在单独窗口中使用手机**：手机画面下方 ⋯ 菜单里的「在新窗口中打开」（侧栏里它的右键菜单和「所有手机」里它的卡片上也有）会打开一个窗口，里面只有手机的实时画面和按键（主屏幕；Android 上还有返回和最近任务），可以放在你手头的工作旁边，就像 macOS 的 iPhone 镜像那样，iPhone、iPad 和 Android 手机都能用。它的用法和手机页面上的画面一样：在那里点按、打字或滚动都会接管手机，让 Agent 暂停，画面下方的栏里会出现「交还」。调整窗口大小时，它保持屏幕的比例，手机转向时它也跟着转；它和 Pinky 主窗口共用这台手机的同一路画面，主窗口关掉时也一样。手机离线、暂停或正在连接时，窗口里会写明，并提供「在 Pinky 中显示」；你移除手机时，它会关闭。再次打开时，已有的窗口会回到最前。栏里的图钉「保持在最前」能让它留在其他应用的窗口之上，默认关闭。窗口没有标题栏和菜单栏，只有画面和下方的栏：按住栏里的空白处就能拖动窗口，点栏末尾的「关闭」（×）或按 ⌘W（Windows 和 Linux 上是 Ctrl+W）就能关掉它。
+- **移除手机**：手机 ⋯ 菜单里的「移除这台手机…」（手机离线时它的页面上、「所有手机」里它的卡片上、侧栏里它的右键菜单和「设置 › 手机」里也有）会把它从列表里去掉，并删除它保存的 PIN 码和设置。它的任务、截图和录屏会留在「活动」里，除非你勾选把它们也删掉；正在这台手机上运行的任务会停止。插着线的手机只要一直插着，就不会回到列表里；拔掉再插上即可加回来。通过 Wi-Fi 连接的手机会断开，并且不再出现在列表里，即使 adb 自己又连上了它；要加回来，就在「添加手机」里重新配对或用「按 IP 地址连接」，或者插上线。插着线时被移除的 iPhone 或 iPad，要拔掉再插上才会回到列表里；没插线、通过 Wi-Fi 连接时被移除的，一插上线就会回来。Pinky 不会解除手机和电脑的配对：它的 USB 调试或无线调试配对，以及 iPhone 的信任，都会留给其他应用使用（[详情](docs/notes/gateway.md#removing-a-phone)）。
+- **暂停手机**：手机 ⋯ 菜单里的「暂停连接」（侧栏里它的右键菜单和「所有手机」里它的卡片上也有）会把手机留在 Pinky 里，但停止它的屏幕串流和 Pinky 与它的连接：iPhone 的隧道和 WebDriverAgent，Android 手机的 scrcpy 和与手机上的 Pinky 的连接。手机上正在运行的任务会结束，智能体会被告知它已暂停，Pinky 也不会再通过 Wi-Fi 重新连接它。重启 Pinky 后它仍然是暂停状态。在它的页面上点「恢复」，或在右键菜单里选「恢复连接」，或者用数据线连上，就能恢复。插着线时暂停的手机会一直暂停，直到你拔掉再插上，这样给充电中的手机暂停就不会马上自己恢复。手机页面顶部会显示手机是否正在向 Pinky 串流屏幕；iPhone 在你最后一次查看或操作 30 秒后停止串流。没有任务在运行的 iPhone，在「所有手机」里显示的是最后一帧画面而不是实时画面，并标着「非实时画面」（打开它的页面就能看实时画面），所以 Pinky 停在这一页也不会让 iPhone 一直亮屏或保持屏幕共享（[详情](docs/notes/gateway.md#pausing-a-phone)）。
+- **离开电脑时处理审批**：网页投屏通过 Tailscale 提供后（「设置 › 手机 › 网页投屏」），打开「在浏览器中处理审批」，点「添加手机」旁的「生成链接」，在你自己的手机上打开这个链接。手机会为这台电脑创建一个通行密钥并显示一串数字；「设置」里显示同样的数字时，选好这个浏览器在哪台手机上，再点「允许」。Agent 使用那台手机时以及用完后的 30 秒内，它上面的网页不能回答任何审批，因为操作手机的一方也能点「允许」。之后网页会列出等你处理的步骤，附带截图和 Agent 想点的位置，在网页上「允许」或「拒绝」要点两次，第二次会要求用面容 ID、指纹或手机密码确认。网页只能对付款、发送或 Agent 的提问回答「允许」（只算这一步）或「拒绝」；新 Agent、被屏蔽的 App 和交接仍在 Pinky 窗口里处理。60 秒内没有回答仍然算拒绝，电脑和手机上谁先回答就以谁为准。Pinky 退出后会忘记你添加的手机（[详情](docs/notes/remote-approvals.md)）。已用模拟手机试过，还没在 iPhone 的 Safari 上试过。
 
-### Phones away from home
+### 不在家里的手机
 
-An Android phone does not have to be on the computer's network. With [Tailscale](https://tailscale.com) on the computer and on the phone, signed in to the same account, Pinky reaches the phone through it: leave the computer at home and take the phone out, on mobile data or another Wi-Fi. Android runs one VPN at a time, so keep other VPN and proxy apps off on the phone: they turn Tailscale off. If you need a proxy app on, there is [a way to try](docs/away-from-home.md#next-to-a-proxy-app-on-the-phone), which we have not tested on a phone.
+Android 手机不必和电脑在同一个网络里。电脑和手机都装上 [Tailscale](https://tailscale.com) 并登录同一个账号后，Pinky 就能经它连到手机：电脑留在家里，手机带出门，用移动数据或别的 Wi-Fi 都行。Android 同一时间只能开一个 VPN，所以手机上别的 VPN 和代理应用要关着：它们一开，Tailscale 就会关闭。如果代理应用必须开着，可以试试[这个办法](docs/away-from-home.md#next-to-a-proxy-app-on-the-phone)，我们还没在真机上试过。
 
-1. Set the phone up once while it is near the computer, by cable or on the same Wi-Fi: **Settings › Phones › Use away from home › Turn on…**. **Add phone › Android › Phone not on this network? Use Tailscale** walks you through Tailscale on both sides and lists the phones on your tailnet. A computer that is never on the phone's network, such as a server or a VM, can connect the phone there at the port its Wireless debugging shows and turn **Use away from home** on over that connection ([how](docs/away-from-home.md#from-a-server-or-a-vm)). One phone has been set up from a VM this way so far, connected at that port through a port forward of the VM's own; **Connect at this port** in Pinky has not yet been tried on a phone.
-2. Pinky has the phone's adb listen on the network (`adb tcpip`, port 5555) and connects to the phone at its Tailscale address. It uses that connection whenever the phone has no connection on the computer's network, so the phone stays in the list as you leave.
-3. The phone's adb then takes connections on every network the phone joins, from the computers it already trusts; any other computer makes the phone ask. Only the way through Tailscale is encrypted. It lasts until the phone restarts, and **Turn off** stops it at once. Pinky only reads Tailscale's status and never changes its settings.
-4. A computer that reaches your tailnet another way, such as a proxy with a Tailscale outbound, needs no Tailscale app: under **Use away from home**, click **Enter address…** and type the phone's tailnet address. Pinky checks that the address is on the phone's own VPN and that the phone is what answers there, but it can't see how this computer routes traffic to it, so the connection is only as private as your own route to the tailnet.
-5. **Keep this computer awake for phones away** (Settings › Phones, on by default) stops the computer's idle sleep while a phone is connected through Tailscale. A MacBook still sleeps when its lid closes.
+1. 趁手机在电脑旁（插线或连同一个 Wi-Fi）设置一次：「设置 › 手机 › 离家时使用 › 打开…」。「添加手机 › Android › 手机不在这个网络里？用 Tailscale」会带你在两边装好 Tailscale，并列出你 tailnet 里的手机。从不和手机在同一个网络里的电脑（比如服务器或虚拟机）也可以在那里按手机「无线调试」显示的端口连接它，再经这条连接打开「离家时使用」（[怎么做](docs/away-from-home.md#from-a-server-or-a-vm)）。目前已有一台手机从虚拟机这样设置好，不过是经虚拟机自己的端口转发连到那个端口的；Pinky 里的「用这个端口连接」还没在真机上试过。
+2. Pinky 会让手机的 adb 在网络上监听（`adb tcpip`，5555 端口），再通过手机的 Tailscale 地址连接它。手机在电脑所在的网络里没有连接时，Pinky 就用这条连接，所以出门时手机会一直留在列表里。
+3. 之后手机的 adb 会在它连上的每个网络上接受连接，只放行它已经信任的电脑，其他电脑连过来时手机会询问你。只有经 Tailscale 的那条连接是加密的。这会持续到手机重启，点「关闭」可以立即停止。Pinky 只读取 Tailscale 的状态，不会更改它的设置。
+4. 如果电脑通过别的方式连到你的 tailnet（比如带 Tailscale 出站的代理），电脑上就不用装 Tailscale：在「离家时使用」下点「输入地址…」，填入手机的 tailnet 地址。Pinky 会确认这个地址在手机自己的 VPN 上、应答的确实是这台手机，但它看不到这台电脑怎样把流量送到这个地址，所以这条连接的私密程度取决于你自己通往 tailnet 的线路。
+5. 「为离家的手机保持电脑唤醒」（「设置 › 手机」，默认开启）会在有手机通过 Tailscale 连接时阻止电脑空闲睡眠。合上 MacBook 的盖子它仍会睡眠。
 
-At home, Tailscale is as fast as Wi-Fi; away, the phone's upload carries the picture, so Pinky streams lighter through Tailscale (1 Mbit/s), and on a weak 4G hotspot each step takes seconds. Details, measurements, data use and what to do when it does not connect: [docs/away-from-home.md](docs/away-from-home.md). An agent can be away from the computer too: [Remote agents](docs/mcp.md#over-http).
+在家时经 Tailscale 和直接走 Wi-Fi 一样快；在外面时，画面靠手机的上行带宽传回来，所以经 Tailscale 时 Pinky 会降低画面码率（1 Mbit/s），信号不好的 4G 热点上每一步都要等几秒。详情、实测数据、流量和连不上时怎么办：[docs/away-from-home.md](docs/away-from-home.md)。Agent 也可以不在这台电脑上：见[远程 Agent](docs/mcp.md#over-http)。
 
-### Ask Pinky
+### 交给 Pinky
 
-No agent of your own? Pinky can do a task on one phone by itself. In **Settings › Agents**, under **Ask Pinky**, choose a service and add its API key. Ready-made settings cover DeepSeek, Qwen, Kimi, Zhipu GLM, SiliconFlow, Volcengine Ark, OpenRouter, Anthropic, OpenAI, Gemini, Ollama and LM Studio, and any other service compatible with Anthropic's or OpenAI's API works with its address and the model's name. Saving checks the model at once and says clearly what went wrong. The key is kept in the Mac's Keychain, Windows Credential Manager or your keyring, like phones' PINs, and goes only to that service. **Usage** shows how many tokens Pinky's own agent used today and in the last 7 and 30 days, by service and model, with the cost where the price is known; it stays on your computer.
+自己没有 Agent？Pinky 可以自己在一台手机上把任务做完。在「设置 › 智能体」的「交给 Pinky」里选一个服务，填上它的 API 密钥。DeepSeek、通义千问、Kimi、智谱 GLM、硅基流动、火山方舟、OpenRouter、Anthropic、OpenAI、Gemini、Ollama 和 LM Studio 都有现成的设置；其他兼容 Anthropic 或 OpenAI API 的服务，填上服务地址和模型名称也能用。保存时会马上检查模型，出了问题会说清楚是什么问题。密钥和手机的 PIN 码一样，保存在 Mac 的钥匙串、Windows 凭据管理器或你的密钥环里，只发送给这个服务。「用量」里可以看到 Pinky 自己的智能体今天、最近 7 天和最近 30 天用了多少 token，按服务和模型分开列，知道价格的还会显示费用；这些数据只存在你的电脑上。
 
-Then type the task at the top of **Tasks** on the phone's page, for example "Set an alarm for 7:00", and press **Start** (or ⌘↩, Ctrl+Enter on Windows and Linux); on **All phones**, pick the phone first. **About the screen** starts a task about what the phone shows now. Pinky works step by step as the agent **Pinky**, through the same way in as any agent: your rules, approvals, blocked apps, **Take over**, **Stop all** and recordings apply to it, and its tasks show in Activity. It never types passwords or one-time codes (unless you allowed that in Settings › Safety and the task gives them); it hands the phone to you instead. **Stop** ends the task at once. While it works, you can send it a message from the box, and edit or withdraw it until Pinky reads it; once the task has ended, **Continue** carries it on from a new message. To ask about part of Pinky's reply, select it, right-click and choose **Quote**: the passage goes with your message, and you may quote several or send the quotes alone.
+然后在手机页面「任务」顶部写下任务，比如「定一个 7:00 的闹钟」，点「开始」（或按 ⌘↩，Windows 和 Linux 上是 Ctrl+Enter）；在「所有手机」里要先选手机。点「询问屏幕」会开始一个关于手机当前画面的任务。Pinky 会以「Pinky」这个 Agent 的身份一步步操作，和其他 Agent 走同一条路：你的规则、审批、已屏蔽的应用、「接管」、「全部停止」和录屏对它都有效，它的任务也会记在「活动」里。它从不输入密码和一次性验证码（除非你在「设置 › 安全」里允许了，而且任务里给了），遇到时会把手机交给你。点「停止」会立刻结束任务。它工作时，你可以在任务框里给它发消息，Pinky 读到之前都可以修改或撤回；任务结束后，点「继续」可以发一条新消息让它接着做。想追问 Pinky 回复里的某一段，选中它，右键点「引用」：这段话会和你的消息一起发过去；可以引用好几段，也可以不写字只发引用。
 
-A task stops at 100 steps, 20 minutes or US$2, whichever comes first; you can change these in Settings › Agents, and time spent waiting for you doesn't count. Cost is counted at Anthropic's prices; for a model Pinky has no prices for, a million tokens count as US$1. Ask Pinky works on one phone at a time: for anything bigger, connect an agent ([details](docs/notes/builtin-agent.md)).
+每个任务做到 100 步、20 分钟或 2 美元就会停下，以先到者为准；这些上限可以在「设置 › 智能体」里改，等你操作的时间不算在内。费用按 Anthropic 的价格计算；Pinky 不知道价格的模型，按每百万 token 1 美元计算。「交给 Pinky」一次只用一台手机：更复杂的事，还是接入一个 Agent（[详情](docs/notes/builtin-agent.md)）。
 
-**Memory:** after a task, Pinky may suggest a note for later tasks, such as a preference you told it or a quicker way through an app, and keeps it only if you choose **Remember**. See, edit or delete the notes, or turn memory off, in Settings › Agents › Memory. Notes never hold passwords, codes, card, account, ID or phone numbers, or addresses, and each device keeps its own. Pinky also knows its way around WeChat, Alipay, Meituan, Taobao, Xiaohongshu, Amap, Google Maps, Apple Maps, Clock, Calculator and Settings: it reads a short guide when it opens one of them ([details](docs/notes/builtin-agent.md#memory-and-app-guides)).
+**记忆**：任务结束后，Pinky 可能会建议记住一些内容供以后的任务使用，比如你说过的偏好，或者在某个 App 里更快的操作方法；只有你点了「记住」才会保存。在「设置 › 智能体 › 记忆」里可以查看、编辑、删除这些记忆，也可以关掉记忆。记忆从不保存密码、验证码、卡号、账号、证件号、电话号码或地址，每台设备各存各的。Pinky 还熟悉微信、支付宝、美团、淘宝、小红书、高德地图、Google 地图、Apple 地图、时钟、计算器和设置：打开它们时会先读一份简短的使用指南（[详情](docs/notes/builtin-agent.md#memory-and-app-guides)）。
 
-**Scheduled tasks:** **New schedule…** under **Scheduled** on the phone's page runs a task once, daily, on weekdays, weekly or every few hours, or only tells you when a condition holds. Scheduled tasks run on the computer and on Android (not on iPhone). While nobody watches, they never pay, ask for approvals in Pinky's approval panel on the computer or by notification on Android, and skip, with a note, when the phone is locked, in use or off.
+**定时任务**：在手机页面的「定时任务」下点「新建定时任务…」，可以让任务只执行一次，或者每天、每个工作日、每周、每隔几小时执行，也可以只在某个条件满足时通知你。定时任务在电脑和 Android 上运行（iPhone 上不行）。没人看着的时候，它从不付款，需要审批时在电脑上弹出 Pinky 的审批卡片、在 Android 上发通知问你；手机锁着、正在用或者关机时会跳过这一次，并留下说明。
 
-Your agent can hand Ask Pinky a whole task too, instead of driving the phone step by step: `phone_task_run` starts it with the model and limits you set here, `phone_task_wait`, `phone_task_status` and `phone_task_list` follow it, `phone_task_steer` corrects it or carries it on, and `phone_task_cancel` stops it. Such a task works as that agent, not as Pinky: its first connection asks you, its access in Settings › Agents and your rules apply, and only you answer its approvals. The box at the top of **Tasks** shows it, with the agent's name: you can write to it and **Continue** it there as your own, and it still works as that agent; **Stop** ends it, and then the agent cannot carry it on. It works while Pinky's window is open, not in `pinky daemon` ([details](docs/mcp.md#phone_task_run)). Scripts can do the same from a shell: `pinkyctl task run "Set an alarm for 7:00"` waits for the task and prints how it went, as an agent named "Pinky CLI" (or `-as "Nightly tests"`), and `pinkyctl task status|steer|cancel|list` follow it ([details](docs/mcp.md#from-a-shell-pinkyctl-task)).
+你的 Agent 也可以把整个任务交给 Pinky，不用自己一步步操作手机：`phone_task_run` 用你在这里设好的模型和上限开始任务，`phone_task_wait`、`phone_task_status`、`phone_task_list` 用来跟进，`phone_task_steer` 用来补充要求或让它接着做，`phone_task_cancel` 用来取消。这样的任务以那个 Agent 的身份进行，而不是以 Pinky 的身份：它第一次连接时会问你，「设置 › 智能体」里给它的权限和你的规则照样有效，审批也只有你能回答。「任务」顶部的框会显示这个任务和交来它的 Agent：你也可以在那里给它发消息、点「继续」让它接着做，任务仍以那个 Agent 的身份进行；点「停止」就会结束，之后 Agent 不能再让它继续。Pinky 的窗口开着时才能用，`pinky daemon` 里不行（[详情](docs/mcp.md#phone_task_run)）。脚本也可以在终端里这样做：`pinkyctl task run "设一个 7:00 的闹钟"` 会等任务做完并显示结果，它以名为「Pinky CLI」的 Agent 身份进行（也可以用 `-as "Nightly tests"` 另起名字），`pinkyctl task status|steer|cancel|list` 用来跟进（[详情](docs/mcp.md#from-a-shell-pinkyctl-task)）。
 
 <a id="pinky-on-the-phone"></a>
 
-### Pinky on the phone
+### 手机上的 Pinky
 
-Pinky's app on the phone, named Pinky there, can also do a simple task on that phone by itself, without a computer. It works like Ask Pinky, with an AI model and API key you choose: you type the task in Pinky on the phone and tap **Start**, and Pinky leaves its own screen and works in the other apps while you watch. Pinky's rules apply there too: it asks you before risky steps (Settings › When should Pinky ask you?), hands the phone to you for passwords and codes, stops at its limits and when you tap **Stop**, and keeps the tasks in its Activity. The key stays on the phone and goes only to that service. Pinky on the phone offers the same model services, the check on saving and the usage as Pinky on the computer. You can speak a task instead of typing it, message Pinky while it works and **Continue** a task that ended, and it remembers notes you keep, in its own Settings › Memory. While Pinky on a computer uses the phone, the app says so, and you can start a task there once it is done. Desktop Pinky says this once on the phone's page, and in Settings › Phones under **Tasks on the phone**, with how to set it up.
+手机上的 Pinky 应用（在手机上就叫 Pinky）也能自己在这台手机上完成简单的任务，不需要电脑。它和「交给 Pinky」一样，用你选的 AI 模型和 API 密钥：在手机上的 Pinky 里写下任务，点「开始」，Pinky 就离开自己的界面，到其他 App 里操作，你在旁边看着。Pinky 的规则在手机上同样有效：有风险的步骤会先问你（「设置 › Pinky 应在何时询问你？」），遇到密码和验证码会把手机交给你，到了上限或你点「停止」就停下，做过的任务都在它的「活动」里。密钥只保存在手机上，也只发给那个服务。手机上的 Pinky 和电脑上的一样，提供同样的模型服务、保存时的检查和用量统计。你可以用说的代替打字，在它工作时给它发消息，任务结束后点「继续」让它接着做；你同意保存的记忆在它自己的「设置 › 记忆」里。电脑上的 Pinky 正在使用这台手机时，应用会告诉你，等它用完就可以在手机上开始任务。电脑上的 Pinky 会在手机页面上提示一次，「设置 › 手机」里的「在手机上做任务」也有说明和设置方法。
 
-- **Android:** install Pinky's app from the phone's page in Pinky (**Install**), or without a computer: open [`pinky-android.apk`](https://github.com/DIYgod/pinky/releases/latest/download/pinky-android.apk) of the latest release on the phone and install it ([more](#install-companion-by-hand)). Open Pinky on the phone and follow its steps: turn on Pinky in Android's Accessibility settings (from Android 13, Android may first ask you to allow restricted settings in Pinky's App info; the app shows how), then choose the AI model and add its API key. Pinky then offers to keep itself running, as Android and some phone makers stop apps in the background. While a task runs, a small pill over other apps shows what Pinky does, and a card asks you when it needs you. Pinky on Android can also:
-  - run its tasks on a hidden **Background screen** and show them in a small floating window, so you keep using the phone meanwhile (Settings › Background screen; Android 13 and later, with Wireless debugging);
-  - show a **Floating button** over other apps that asks Pinky about what the screen shows: double-tap to type a question, touch and hold to speak (Settings › This phone, or its Quick Settings tile);
-  - be the phone's **Digital assistant app** (Android's Settings › Apps › Default apps), so that the phone's assistant button or gesture, often holding the power button, asks Pinky about what the screen shows;
-  - start a task from text, links and pictures you share to Pinky from other apps, or a new task from its Quick Settings tile;
-  - run scheduled tasks, as on the computer (above).
+- **Android**：在 Pinky 的手机页面上点「安装」装上 Pinky 的应用；不用电脑也行：在手机上打开最新版本的 [`pinky-android.apk`](https://github.com/DIYgod/pinky/releases/latest/download/pinky-android.apk) 并安装（[详见](#install-companion-by-hand)）。在手机上打开 Pinky，按它的步骤来：先在 Android 的无障碍设置里打开 Pinky（Android 13 起，系统可能要你先在 Pinky 的应用信息里允许受限设置，应用里有说明），再选择 AI 模型并添加 API 密钥。之后 Pinky 会提出让自己保持运行，因为 Android 和一些手机厂商会在后台停掉应用。任务进行时，其他 App 上方会浮着一个小胶囊显示 Pinky 在做什么，需要你处理时会弹出卡片。Android 上的 Pinky 还能：
+  - 在隐藏的「后台屏幕」上执行任务，并用一个小悬浮窗显示进度，你可以同时照常用手机（「设置 › 后台屏幕」；需要 Android 13 及以上，并打开无线调试）；
+  - 在其他 App 上方显示「悬浮按钮」，用来问 Pinky 屏幕上的内容：双击打字提问，长按说话（「设置 › 这台手机」，或者用它的快捷设置图块）；
+  - 做手机的「数字助理应用」（Android 的「设置 › 应用 › 默认应用」），这样用手机唤起助理的按键或手势（常见的是长按电源键）就能问 Pinky 屏幕上的内容；
+  - 从其他 App 把文字、链接和图片分享给 Pinky 来开始任务，或者用快捷设置图块新建任务；
+  - 像电脑上一样执行定时任务（见上文）。
 
-  Tried on a Mi 10 Pro (LineageOS, Android 17) with a real model.
-- **iPhone:** install Pinky's app from a Mac with Xcode: **Install Pinky on the iPhone** on the phone's page or in Settings › Phones, or `pinkyctl helper install` ([how](docs/notes/ios.md#installing-pinky-on-the-iphone)). Open Pinky on the iPhone and follow its steps: pair it with the iPhone (on iOS 27 in the iPhone's Settings, with a code Pinky shows; below iOS 27 from a Mac with Pinky, once), turn on Pinky's VPN, which keeps its connection to the phone on the phone itself, then choose the AI model and add its API key. Approvals wait in Pinky and as notifications, and the Live Activity shows the task with **Stop**. The **New task in Pinky** shortcut opens Pinky with a task, and text or a link from the share sheet, ready to start. The app with its own VPN needs a paid Apple developer account; with a free Apple ID, Pinky builds a lighter app that needs [LocalDevVPN](https://github.com/jkcoxson/LocalDevVPN) in place of Pinky's VPN to run tasks on the iPhone (Pinky on the computer can use the iPhone without it). Apple removed LocalDevVPN from the App Store in December 2026, so only whoever downloaded it before can get it: on the iPhone, download it again from the App Store's Purchased list, set Tunnel IP to `10.7.0.2/30` and Device IP to `10.7.0.1/32` in its Settings › Network Configuration, then tap Connect. Pinky on the Mac says so after installing the lighter app, and its second step on the iPhone, **Turn on LocalDevVPN**, waits until LocalDevVPN is connected ([details](docs/notes/iphone-app.md)). Tried on an iPhone 13 mini (iOS 27.0.1) with a real model, on a short task started from a debug build ([the run](docs/notes/iphone-app.md#a-real-model-on-the-phone-run)).
+  已在 Mi 10 Pro（LineageOS，Android 17）上用真实模型试过。
+- **iPhone**：在装有 Xcode 的 Mac 上安装 Pinky 的应用：在手机页面或「设置 › 手机」里点「安装 iPhone 上的 Pinky」，或者运行 `pinkyctl helper install`（[怎么装](docs/notes/ios.md#installing-pinky-on-the-iphone)）。在 iPhone 上打开 Pinky，按它的步骤来：先「让 Pinky 与这台 iPhone 配对」（iOS 27 上在 iPhone 的「设置」里输入 Pinky 显示的配对码；iOS 27 以下要在装有 Pinky 的 Mac 上配对一次），再「打开 Pinky 的 VPN」（它让 Pinky 在手机上就能连到这台手机），最后选择 AI 模型并添加 API 密钥。需要你确认的事会在 Pinky 里等你，也会发通知；实时活动会显示任务和「停止」按钮。「在 Pinky 中新建任务」快捷指令会打开 Pinky，带上任务，以及从共享表单传来的文字或链接，直接就能开始。带自己 VPN 的应用需要付费的 Apple 开发者账号；用免费 Apple ID 时，Pinky 会构建一个轻量版应用，它要用 [LocalDevVPN](https://github.com/jkcoxson/LocalDevVPN) 代替 Pinky 的 VPN 才能在 iPhone 上执行任务（电脑上的 Pinky 不需要它也能使用这台 iPhone）。Apple 已在 2026 年 12 月把 LocalDevVPN 从 App Store 下架，只有以前下载过的人还能装：在 iPhone 上从 App Store 的「已购项目」里重新下载，在它的 Settings › Network Configuration 中把 Tunnel IP 设为 `10.7.0.2/30`、Device IP 设为 `10.7.0.1/32`，再点按 Connect。Mac 上的 Pinky 装好轻量版后会提示这些步骤；iPhone 上 Pinky 的第二步「打开 LocalDevVPN」会等到 LocalDevVPN 连上为止（[详情](docs/notes/iphone-app.md)）。已在 iPhone 13 mini（iOS 27.0.1）上用真实模型试过一个简单任务，任务由调试版启动（[这次运行](docs/notes/iphone-app.md#a-real-model-on-the-phone-run)）。
 
-### Updates
+### 更新
 
-Pinky looks for a new version at launch and every few hours, and shows a card with what changed, **Update now** and **Later**. With Settings › Advanced › **Update automatically** (on by default) it installs it by itself once no agent is working, no phone has **Unlock without asking** on, and nobody has used Pinky for ten minutes, and it updates Pinky's app on phones that are free; its accessibility service stays off until the next task. On a phone that asks before installing apps over USB, the phone's page waits for your **Update**, and when a phone refuses them, a card in the sidebar tells you once about each new version, to install by hand ([how](#install-companion-by-hand)). A copy of Pinky on the phone signed with another key, such as the public key its builds had until 8 November 2026 or a build of your own from the source, can't be updated, only reinstalled, which deletes its data on the phone: its saved API keys, scheduled tasks, Activity, Memory and settings. Pinky never does that by itself: the phone's page says why the copy needs a reinstall (soon, for the public key, with which anyone could make a fake update of it), and **Reinstall** asks you to confirm. Pinky first checks that the phone takes the new version; if it then doesn't install after all, the page says that the old copy was removed and how to install Pinky again. Pinky doesn't offer to reinstall a copy signed with another key that is newer than its own, as a build of your own from newer source can be: Android won't put an older version over it, so Pinky can't check that its version would install, and removes nothing. The phone's page says how to switch: uninstall Pinky on the phone, which deletes its data, then click **Install**. After an update, **What's new** lists the changes since the version you had (from [CHANGELOG.md](CHANGELOG.md), or its Chinese version, [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md), when Pinky is in Chinese).
+Pinky 在启动时和之后每隔几小时检查一次新版本，有新版本时会显示一张卡片，写着更新了什么，附「立即更新」和「以后再说」。打开「设置 › 高级 › 自动更新」时（默认打开），它会在没有 Agent 在干活、没有手机开着「免确认解锁」、你也有十分钟没用 Pinky 时自己装好，还会更新空闲手机上的 Pinky 应用，更新后它的无障碍服务保持关闭，直到下一个任务。如果手机在通过 USB 安装应用前会询问，手机页面会等你点「更新」；手机不让通过 USB 安装应用时，每个新版本侧栏都会有一张卡片告诉你一次，由你手动安装（[怎么装](#install-companion-by-hand)）。用其他密钥签名的手机上的 Pinky，比如截至 2026 年 11 月 8 日的版本用的公开密钥，或者你自己从源码构建的版本，没法更新，只能重新安装，这会删除它在手机上的数据：保存的 API 密钥、定时任务、「活动」里的记录、「记忆」和设置。Pinky 不会自己这样做：手机页面会说明为什么需要重新安装（公开密钥谁都能拿来做冒充的更新，建议尽快），点「重新安装」后还会请你确认。Pinky 会先确认手机能装上新版本；万一之后还是没装上，页面会告诉你旧版本已被移除，以及怎么重新安装 Pinky。用其他密钥签名、又比 Pinky 自带的版本更新的版本（比如你用更新的源码自己构建的），Pinky 不提供重新安装：Android 不会用旧版本覆盖它，Pinky 没法确认自己的版本装得上，所以不删任何东西。手机页面会说明怎么换成 Pinky 的版本：先在手机上卸载 Pinky（这会删除它的数据），再点「安装」。更新之后，「新功能」会列出自你原来的版本以来的变化（Pinky 显示中文时来自 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)，否则来自英文的 [CHANGELOG.md](CHANGELOG.md)）。
 
-- **macOS:** Pinky.app replaces itself after checking the download's checksum, that it is signed by Pinky's developer and that Apple notarized it, and goes back to the old version if the new one does not start. The Homebrew cask's copy updates itself the same way, and `brew upgrade` leaves it alone while it is current. A copy run from the disk image or from a folder you cannot write to says how to update it instead.
-- **Windows:** a Pinky that its installer installed runs the new installer quietly, after checking its checksum, starts the new version and goes back to the old one if that does not start. The portable copy downloads the installer for you.
-- **Linux:** a Pinky unpacked from the `.tar.gz` into a folder of its own replaces its files with the new release's, after checking its checksum, starts the new version and goes back to the old one if that does not start. Your package manager updates the `.deb`; other copies download the release for you to install.
-- **Terminal:** `pinkyctl update` installs an update while Pinky is not running; `pinkyctl daemon` only logs that one is out.
+- **macOS**：Pinky.app 会先核对下载文件的校验和、确认它由 Pinky 的开发者签名并经过 Apple 公证，再替换自己；新版本启动不了就退回旧版本。Homebrew cask 装的那份也会这样自己更新，它已经是最新时 `brew upgrade` 不会动它。直接从磁盘映像里运行的、或者放在你没有写权限的文件夹里的 Pinky，会告诉你怎么更新。
+- **Windows**：用安装程序装的 Pinky 会在核对校验和后静默运行新的安装程序，启动新版本，新版本启动不了就退回旧版本。免安装版会帮你下载安装程序。
+- **Linux**：从 `.tar.gz` 解压到单独文件夹的 Pinky 会先核对下载的校验和，再用新版本的文件替换自己的文件，启动新版本，新版本起不来就换回旧版本。`.deb` 由包管理器更新；其他方式运行的 Pinky 会把新版本下载好，由你来安装。
+- **终端**：Pinky 没在运行时，`pinkyctl update` 会安装更新；`pinkyctl daemon` 只会在日志里提示有新版本。
 
-Details: [docs/notes/updates.md](docs/notes/updates.md).
+详情见 [docs/notes/updates.md](docs/notes/updates.md)。
 
-### Usage statistics, crash reports and feedback
+### 使用统计、崩溃报告和反馈
 
-Pinky shares anonymous usage statistics (counters such as tasks run, tools called and phones connected, about once a day, with a random install id) and crash reports; turn both off in Settings › Privacy or with `DO_NOT_TRACK=1`. Screens, typed text, app names, phone names and ids, PINs and file names are never sent. Help › Send Feedback… opens a GitHub issue with your message and diagnostics filled in, which you read and submit yourself. [docs/TELEMETRY.md](docs/TELEMETRY.md) lists everything.
+Pinky 会发送匿名的使用统计（只有计数，比如跑了几个任务、调用了哪些工具、连了几台手机，大约一天一次，带一个随机的安装 ID）和崩溃报告；可以在「设置 › 隐私」里把两者都关掉，或者设置 `DO_NOT_TRACK=1`。屏幕内容、输入的文字、App 名、手机名和标识、PIN 码和文件名都不会发送。「帮助 › 发送反馈…」会帮你打开一个 GitHub issue，填好你的留言和诊断信息，你看过后自己提交。完整清单见 [docs/TELEMETRY.md](docs/TELEMETRY.md)。
 
-## FAQ
+## 常见问题
 
 <details>
-<summary><b>Which agents work with Pinky?</b></summary>
+<summary><b>哪些 Agent 能用 Pinky？</b></summary>
 
-Any agent that can use MCP servers: over stdio, by running `pinkyctl mcp`, or over HTTP with an agent token ([how](docs/mcp.md#over-http)). **Settings › Agents** connects Claude Code, Claude Desktop, Codex, Cursor and other agents it finds on your computer in one click. Claude Code is the one that has used real phones end to end so far. Your agent does the thinking; for simple tasks without one, [Ask Pinky](#ask-pinky) uses a model with your own API key.
+任何能用 MCP 服务器的 Agent：通过 stdio 运行 `pinkyctl mcp`，或者用智能体令牌通过 HTTP 连接（[怎么连](docs/mcp.md#over-http)）。「设置 › 智能体」能一键接入 Claude Code、Claude Desktop、Codex、Cursor，以及它在你电脑上找到的其他 Agent。目前在真机上完整跑通的是 Claude Code。动脑子的是你的 Agent；没有 Agent 时，简单的任务可以用你自己的 API 密钥[交给 Pinky](#交给-pinky)。
 
 </details>
 
 <details>
-<summary><b>Where does Pinky keep its files, and can I move them?</b></summary>
+<summary><b>Pinky 把文件放在哪里，能换个位置吗？</b></summary>
 
-Pinky keeps its settings, history and the socket agents reach it through in your user folders: `~/Library/Application Support/Pinky` on a Mac; `%APPDATA%\Pinky` and `%LOCALAPPDATA%\Pinky` on Windows; `~/.config/pinky`, `~/.local/share/pinky` and `$XDG_RUNTIME_DIR/pinky` on Linux. To keep all of them in one folder of your choice instead, set the environment variable `PINKY_HOME` to it: Pinky then uses `config`, `data` and `run` inside it. Set it where both Pinky and your agents see it, such as a user environment variable on Windows, or also in the agent's MCP settings (`"env": { "PINKY_HOME": "…" }`): a Pinky started without it uses the usual folders and doesn't see the other. On macOS and Linux the socket's path has to stay short, about 100 characters, and Pinky says so when `PINKY_HOME` makes it too long.
+Pinky 的设置、历史记录，以及 Agent 用来连接它的 socket，都放在你的用户目录里：Mac 上是 `~/Library/Application Support/Pinky`；Windows 上是 `%APPDATA%\Pinky` 和 `%LOCALAPPDATA%\Pinky`；Linux 上是 `~/.config/pinky`、`~/.local/share/pinky` 和 `$XDG_RUNTIME_DIR/pinky`。想把它们都放到你自己选的一个文件夹里，就把环境变量 `PINKY_HOME` 设成那个文件夹，Pinky 会用其中的 `config`、`data` 和 `run`。要让 Pinky 和 Agent 都能看到这个变量，比如在 Windows 上设成用户环境变量，或者同时写进 Agent 的 MCP 设置（`"env": { "PINKY_HOME": "…" }`）：没带这个变量启动的 Pinky 会用默认位置，也就找不到另一个。macOS 和 Linux 上 socket 的路径不能太长（大约 100 个字符），`PINKY_HOME` 让它超长时 Pinky 会直接说明。
 
-On Windows, agents reach Pinky through a named pipe, which works from packaged (MSIX) apps such as the Claude and Codex desktop apps too. Older versions of Pinky listened on a socket file in AppData, which those apps can't see; update Pinky if an agent in one of them can't reach it.
-
-</details>
-
-<details>
-<summary><b>Can an agent approve its own risky step, or be talked into it?</b></summary>
-
-No. The rules run in Pinky's gateway, between the agent and the phone. A step that needs you comes back to the agent as `approval_pending`, and nothing happens on the phone until you click **Allow** in Pinky; the agent has nothing it could send to confirm it. Before acting, Pinky checks that the button is still where it was, and no answer within 60 seconds means no. Pinky finds these buttons by their labels in 10 languages, so an unusual one could slip through: for more control, Settings › Safety has **Ask before every action** and **Read-only mode**.
+Windows 上 Agent 通过命名管道连接 Pinky，Claude、Codex 桌面版这类打包（MSIX）的应用里也能连上。旧版 Pinky 用的是 AppData 里的 socket 文件，这些应用看不到它；如果其中的 Agent 连不上 Pinky，请先更新 Pinky。
 
 </details>
 
 <details>
-<summary><b>What can't agents see?</b></summary>
+<summary><b>Agent 能自己批准有风险的操作，或者被人骗着批准吗？</b></summary>
 
-Banking, wallet and password-manager apps, from a list that comes with Pinky and that you can add to in Settings › Safety, where you pick the app from those on your phones: agents get no screen from them, and their notifications are hidden, in the notification shade and on the lock screen too. Where another screen shows a blocked app, as its notification in the shade or in a banner, or its card in recent apps, the agent reads only that something is hidden there, and the screenshots it gets, and those in Activity, cover it with a gray box (screen recordings show it as it was, so they stay on your computer: an agent gets one only when you allow it at an export). Agents can't type into password or one-time-code fields. To sign in with test accounts whose passwords and codes you put in the task, you can let them: on an emulator or a Simulator with Settings › Safety › **Allow passwords on virtual phones**, and on phones with **Allow passwords on phones**, where Pinky asks you each time unless you **Always allow** it in that app (take it back under **Always allowed**). Both are off by default. Pinky never types a phone's own passcode, whatever you allow. What an agent types into such a field shows as •••••• in Activity, approvals and exports, and Activity's screenshots cover the field (screen recordings show it as the phone drew it). When an agent needs a banking or wallet app for a task, Pinky asks you first. If you allow it, the agent may open and read that app for the rest of the task, what your rules ask about there still asks, and Pinky keeps no screenshots or recordings of it: to read text that only its pixels show, Pinky looks at its screen in memory and gives the agent the text, never the picture. Password managers are never offered.
-
-One-time codes are masked before an agent reads them: in a text message, an email, a notification or anywhere else on the screen, "Your code is 482913" reaches the agent as "Your code is ••••••", and the screenshots it gets, and those in Activity, have the code covered with a gray box. Prices, phone numbers, dates and numbers in text that is not about a code stay as they are. Screen recordings show codes as they were, so they stay on your computer: an agent gets one only when you allow it, each time it exports a task's report. You can turn this off in Settings › Safety › Hide codes from agents.
+不能。规则在 Pinky 的网关里执行，网关挡在 Agent 和手机之间。需要你批准的步骤会以 `approval_pending` 返回给 Agent，你在 Pinky 里点「允许」之前，手机上什么都不会发生；Agent 也没有任何东西可以发来替你确认。真正执行前，Pinky 还会核对按钮是否还在原处，60 秒内没回应就当作拒绝。Pinky 靠按钮上的文字认出这些按钮，支持 10 种语言，长得特别的按钮可能会漏掉：想更严格，「设置 › 安全」里有「在每个操作前都询问」和「只读模式」。
 
 </details>
 
 <details>
-<summary><b>Does my phone's screen go to the cloud?</b></summary>
+<summary><b>哪些东西 Agent 看不到？</b></summary>
 
-Not through Pinky. Screenshots, recordings and history stay on your computer, for 30 days unless you change it in Settings › Privacy, where you can also delete them. What the agent reads, the screenshots and reports it saves, and a screen recording when you allow it at an export go to the agent you chose, as with any tool you give it. Pinky's anonymous usage statistics never include screens, typed text or app names ([above](#usage-statistics-crash-reports-and-feedback)).
+银行、钱包和密码管理器类 App（Pinky 自带一份名单，可以在「设置 › 安全」里从手机上的应用中挑选添加）：Agent 拿不到它们的画面，它们的通知也会被藏起来，下拉通知栏和锁屏上也一样。别的界面上出现被屏蔽的 App 时，比如通知栏或横幅里它的通知、最近任务里它的卡片，Agent 只会读到那里有东西被隐藏了，Agent 拿到的截图和「活动」里的截图也会用灰块遮住（录屏里保持原样，所以录屏留在你的电脑上：只有你在某次导出时允许，Agent 才拿得到）。Agent 不能往密码框和验证码框里输入。想用测试账号登录、并把密码和验证码写在任务里时，可以放开：模拟器上打开「设置 › 安全 › 允许在虚拟手机上输入密码」，真机上打开「允许在手机上输入密码」，之后每次都会先问你，除非你在那个 App 里选了「始终允许」（可以在「始终允许的操作」里撤销）。两项都默认关闭。无论怎么设置，Pinky 都不会输入手机自己的锁屏密码。Agent 在这类输入框里输入的内容，在「活动」、审批和导出中都显示为 ••••••，「活动」里的截图也会遮住这个输入框（录屏里是手机当时显示的样子）。Agent 在任务中需要用银行或钱包 App 时，Pinky 会先问你。你允许的话，Agent 在这次任务剩下的时间里可以打开和读取这个 App，你的规则在那里照样会问，Pinky 也不会留下它的截图和录屏：只有画面上才有的文字，Pinky 在内存里看一眼画面识别出来，只把文字交给 Agent，不给图。密码管理器不会提供这个选项。
+
+一次性验证码会在 Agent 读到之前被打码：不管是在短信、邮件、通知里还是屏幕上别的地方，「您的验证码为 482913」到 Agent 那里都是「您的验证码为 ••••••」，Agent 拿到的截图和「活动」里的截图也会用灰块把验证码遮住。价格、电话号码、日期和跟验证码无关的文字里的数字都保持原样。录屏里的验证码保持原样，所以录屏留在你的电脑上：只有你在 Agent 导出某次任务报告时允许，它才拿得到。可以在「设置 › 安全 › 对智能体隐藏验证码」里关掉。
 
 </details>
 
 <details>
-<summary><b>What does Pinky install on my phone?</b></summary>
+<summary><b>手机屏幕会被传到云端吗？</b></summary>
 
-On Android, Pinky's app, Pinky on the phone, when you click Install; it shows on the phone as Pinky (Pinky Companion before November 2026). Pinky keeps it up to date and turns its accessibility service on only while an agent works ([why](#faq)). On an iPhone, no app on iOS 27 and later: Pinky mounts Apple's developer disk image, as Xcode does. On iOS 17.4 to 26, Pinky on the iPhone, Pinky's app with WebDriverAgent in it, which you install once from a Mac with Xcode (**Install Pinky on the iPhone** in Pinky, or `pinkyctl helper install`, [how](docs/notes/ios.md#installing-pinky-on-the-iphone)) and which shows on the phone as Pinky (Pinky Helper before November 2026).
+Pinky 不会传。截图、录屏和记录都存在你的电脑上，默认保留 30 天，可以在「设置 › 隐私」里修改，也可以在那里删除。Agent 读到的内容、它保存的截图和报告，以及你在某次导出时允许给它的录屏，会发给你选的那个 Agent，这和你给它用任何工具一样。Pinky 的匿名使用统计从不包含屏幕内容、输入的文字或 App 名（[见上文](#使用统计崩溃报告和反馈)）。
+
+</details>
+
+<details>
+<summary><b>Pinky 会在手机上装什么？</b></summary>
+
+Android 上，你点「安装」后会装上手机上的 Pinky，它在手机上显示为 Pinky（2026 年 11 月之前叫 Pinky Companion）。之后 Pinky 会帮它保持最新，并且只在 Agent 工作时开启它的无障碍服务（[原因](#常见问题)）。iPhone 上，iOS 27 及以上不装任何应用：Pinky 只是像 Xcode 那样挂载 Apple 的开发者磁盘映像。iOS 17.4 到 26 上是内含 WebDriverAgent 的 iPhone 上的 Pinky，要你在装有 Xcode 的 Mac 上装一次（在 Pinky 里点「安装 iPhone 上的 Pinky」，或运行 `pinkyctl helper install`，[怎么装](docs/notes/ios.md#installing-pinky-on-the-iphone)），手机上显示为 Pinky（2026 年 11 月之前是「Pinky 助手」）。
 
 </details>
 
 <a id="install-companion-by-hand"></a>
 <details>
-<summary><b>How do I install Pinky on the phone by hand?</b></summary>
+<summary><b>怎么手动安装手机上的 Pinky？</b></summary>
 
-When a phone won't let the computer install apps over USB, such as a Xiaomi without a SIM card, which can't turn on Install via USB, you can install Pinky on the phone yourself. Its APK, `pinky-android.apk`, comes with Pinky:
+有的手机不让电脑通过 USB 安装应用，比如没插 SIM 卡的小米手机打不开「USB安装」，这时可以自己安装手机上的 Pinky。它的安装包 `pinky-android.apk` 就在 Pinky 里：
 
-- **macOS:** inside the app, at `Pinky.app/Contents/Resources/pinky-android.apk`: in Applications, right-click Pinky and choose **Show Package Contents**.
-- **Windows:** next to `Pinky.exe` in Pinky's folder.
-- **Linux:** next to `pinky` in the folder you unpacked the `.tar.gz` into, or in `/opt/pinky/` if you installed the `.deb`.
+- **macOS：** 在应用里面，路径是 `Pinky.app/Contents/Resources/pinky-android.apk`：在「应用程序」里右键 Pinky，选「显示包内容」。
+- **Windows：** 在 Pinky 所在的文件夹里，和 `Pinky.exe` 放在一起。
+- **Linux：** 在 `.tar.gz` 解压出来的文件夹里，和 `pinky` 放在一起；用 `.deb` 安装的在 `/opt/pinky/` 里。
 
-When an install over USB fails, **Show pinky-android.apk** on the phone's page shows you the file. Copy it to the phone, over the cable or through a chat app for example, and open it there; the phone may ask you first to let the app you open it with install apps. Pinky recognizes the copy you installed, as it is the same app with the same signature, and stops offering to install it.
+通过 USB 安装失败时，手机页面上的「显示 pinky-android.apk」会帮你找到这个文件。把它拷到手机上（用数据线或聊天软件发过去都行），在手机上打开安装；手机可能会先让你允许用来打开它的应用安装应用。装好后 Pinky 会认出它，因为应用和签名都一样，就不会再提示安装了。
 
-A copy signed with another key ([Updates](#updates)) has to go first, and on a phone that refuses installs over USB Pinky leaves that to you: uninstall Pinky from the phone (Android's Settings › Apps › Pinky), which deletes its data there, then install the APK. **Show pinky-android.apk** also shows when a reinstall removed the old copy and the new one didn't install.
+用其他密钥签名的版本要先卸载（[更新](#更新)），手机不让通过 USB 安装应用时，这一步由你来做：先在手机上卸载 Pinky（Android 的「设置 › 应用 › Pinky」），这会删除它在手机上的数据，再安装这个 APK。重新安装时如果旧版本已被移除、新版本却没装上，手机页面上也会出现「显示 pinky-android.apk」。
 
-On a Xiaomi, Redmi or POCO phone, Pinky still needs **USB debugging (Security settings)** in Developer options to tap and type, and to turn on the accessibility service of Pinky on the phone; restart the phone after you turn it on. Like Install via USB, that switch checks with Xiaomi online and may ask for a SIM card. Without it, Pinky on the phone installs but can't come on, and Pinky can't tap or type on the phone.
+在小米、Redmi 和 POCO 手机上，Pinky 点按、输入和开启手机上的 Pinky 的无障碍服务，还需要打开「开发者选项」里的「USB调试（安全设置）」，打开后要重启手机才生效。这个开关和「USB安装」一样要联网向小米核验，也可能要求插 SIM 卡。没有它，手机上的 Pinky 装上了也开不起来，Pinky 在这台手机上也没法点按和输入。
 
-Pinky on the phone gets a new version only when its own code changes, not with every Pinky update. With **Update automatically** on, Pinky tries once to install a new version over USB; when the phone refuses, a card in the sidebar tells you, with **Show pinky-android.apk**, and Pinky doesn't try that version again. Install the new `pinky-android.apk` the same way. With **Update automatically** off, the phone's page offers the new version when you open it.
-
-</details>
-
-<details>
-<summary><b>Will banking or other apps notice Pinky on the phone?</b></summary>
-
-While its accessibility service is on, they can. Malware abuses accessibility services, so many banking apps refuse to sign in while an app from outside an app store has one turned on: in Malaysia (Maybank, CIMB, HSBC and the other members of the Association of Banks in Malaysia, since 2024) and in Singapore (DBS, OCBC and UOB, since 2023) among others. Pinky on the phone is such an app, as Pinky installs it over USB. Apps such as WeChat, Douyin and Xiaohongshu can see the service too and watch for automated use, and letting an agent use them may be against their terms. We know of [one report](https://github.com/DIYgod/pinky/issues/406): on little-used and cloned WeChat accounts, WeChat's main screen went black soon after Pinky read and tapped it, and stayed so for about an hour. We have not confirmed why.
-
-Apps can also see that USB debugging or Wireless debugging is on, which Pinky needs on every Android phone; some apps, banking apps among them, warn you or refuse to run while it is. It stays on for as long as you use the phone with Pinky.
-
-So Pinky turns the service on only while an agent works on the phone: as a task starts, and off again a few seconds after the task ends or you take over the phone, or a minute after the agent's last step. The rest of the time it is off, and those apps work as usual. While an agent works, even on the phone's background display, they see it: to use one of them then, click **Take over** in Pinky first, or end the task.
-
-To keep Pinky from turning the service on at all, uninstall Pinky from the phone (Android's Settings › Apps › Pinky). Pinky works without it, only more slowly: it reads a screen in about 2 s instead of 70 ms, and types text other than plain English through the phone's clipboard. **Not now** on the phone's page puts away Pinky's offer to install it again.
+只有手机上的 Pinky 自己的代码改了，它才会出新版本，不是 Pinky 每次更新都有。打开「自动更新」时，Pinky 会通过 USB 试着装一次新版本；手机拒绝的话，侧栏会有一张卡片告诉你，附「显示 pinky-android.apk」，这个版本 Pinky 也不会再试。按上面的方法装上新的 `pinky-android.apk` 就行。关掉「自动更新」时，打开手机页面就能看到新版本。
 
 </details>
 
 <details>
-<summary><b>How is Pinky different from other phone tools for agents?</b></summary>
+<summary><b>银行等 App 会发现手机上的 Pinky 吗？</b></summary>
 
-We looked at more than a dozen before building it. None of the open-source ones covers iPhone and Android, runs on macOS, Windows and Linux, works with any agent and keeps a person in the loop, all at once. Most leave it to the agent to ask first, or block whole kinds of actions; Pinky holds the one risky tap itself, outside the agent, and records every run.
+无障碍服务开着的时候，它们能发现。恶意软件常常滥用无障碍服务，所以很多银行 App 在发现某个不是从应用商店装的 App 开着无障碍服务时，会拒绝登录：马来西亚的银行（Maybank、CIMB、HSBC 以及马来西亚银行公会的其他成员，2024 年起）和新加坡的银行（DBS、OCBC、UOB，2023 年起）都是这样，其他地方也有。手机上的 Pinky 就是这样的 App，因为它是 Pinky 通过 USB 装上的。微信、抖音、小红书这类 App 也能看到这个服务，并且会留意自动化操作，让 Agent 操作它们可能违反它们的用户协议。我们收到过[一例反馈](https://github.com/DIYgod/pinky/issues/406)：在不常用的微信号和微信分身上，Pinky 读取并点按微信主界面后，主界面很快变黑，持续了约一小时。原因我们还没有确认。
+
+App 也能看到手机开着 USB 调试或无线调试，Pinky 在每台安卓手机上都需要它；有些 App（包括一些银行 App）在它开着时会提醒你，或者不让你用。只要这台手机还在用 Pinky，它就一直开着。
+
+所以 Pinky 只在 Agent 操作手机时才开启这个服务：任务开始时开启，任务结束或你接管手机后几秒关闭，Agent 一分钟没有操作也会关闭。其余时间它都是关着的，这些 App 照常能用。Agent 工作期间（哪怕是在手机的后台显示器上），它们能看到这个服务：这时要用它们，先在 Pinky 里点「接管」，或者结束任务。
+
+如果完全不想让 Pinky 开启这个服务，从手机上卸载 Pinky（Android 的「设置 › 应用 › Pinky」）。没有它 Pinky 照样能用，只是慢一些：读一次屏约 2 秒而不是 70 毫秒，输入英文以外的文字要经过手机的剪贴板。手机页面上的「以后再说」可以收起 Pinky 重新安装它的提示。
 
 </details>
 
 <details>
-<summary><b>Is it safe to give my phone to an agent that can run commands?</b></summary>
+<summary><b>Pinky 和其他给 Agent 用的手机工具有什么不同？</b></summary>
 
-An agent that can run commands as you could reach the phone without Pinky, through adb for example, and skip its rules. Run such agents in a sandbox without access to the phone, or plug the phone into another computer and let the agent connect to Pinky there over HTTP ([how](docs/mcp.md#over-http)).
+做 Pinky 之前，我们看了十几个同类方案。没有一个开源项目能同时做到：iPhone 和 Android 都支持，macOS、Windows、Linux 都能跑，能接任意 Agent，并且让人在回路里。多数方案要么靠 Agent 自觉先问你，要么只能整类拦截；Pinky 在 Agent 之外扣住有风险的那一下点按，并且记录每一次运行。
 
 </details>
 
-## Build from source
+<details>
+<summary><b>把手机交给能执行命令的 Agent 安全吗？</b></summary>
 
-To use Pinky, install a release ([Get started](#get-started)). Building it yourself, to work on it, needs Go 1.27.3 or later, and on a Mac Xcode's command line tools.
+能以你的身份执行命令的 Agent，可以绕开 Pinky 直接接触手机（比如调用 adb），从而跳过它的规则。这类 Agent 请放在接触不到手机的沙盒里运行，或者把手机插到另一台电脑上，让 Agent 通过 HTTP 连接那台电脑上的 Pinky（[怎么连](docs/mcp.md#over-http)）。
 
-Pinky is one Go binary without cgo; MyGo (`go tool mygo build`) packages it for each system. The live mirror and recordings use FFmpeg 9's shared libraries, which Pinky loads at run time: from `PINKY_FFMPEG_DIR`, from the app (macOS), next to the executable, then from where the system keeps libraries. Every release carries its own minimal LGPL build (`scripts/ffmpeg.sh`, the H.264 and HEVC decoders): in Pinky.app, and next to the executable in the Windows installer and zip and in the Linux `.tar.gz` and `.deb` ([docs/RELEASING.md](docs/RELEASING.md#ffmpeg)). A build of your own needs one too: `make app` adds it to Pinky.app, and `scripts/release.sh build` makes every package with it. Without FFmpeg everything but the mirror works, and Pinky says what is missing.
+</details>
 
-### macOS
+## 参与开发
 
-```sh
-make companion   # optional: the APK of Pinky on the phone (Android SDK and JDK)
-make app         # build/pinky/darwin-<arch>/Pinky.app and pinky-<version>-<arch>.dmg
-```
-
-`make app` builds a minimal LGPL FFmpeg 9 from source the first time (`make ffmpeg`, about a minute: the H.264 and HEVC decoders with VideoToolbox), puts it in `Pinky.app/Contents/Frameworks`, with CMake installed (`brew install cmake`) also builds Pinky's own adb (`make adb`) into `Contents/Helpers`, adds the APK of Pinky on the phone when it is built (`COMPANION_APK=path` picks another), signs the app and makes the `.dmg` from the finished app. Install from the `.dmg` by dragging Pinky to Applications. The app is signed ad hoc unless `macos.signingIdentity` in `cmd/pinky/mygo.json` (or `make app MACOS_SIGN=…`) names a Developer ID; an ad-hoc signed app runs on the Mac that built it, and another Mac's Gatekeeper refuses it. `make app` does not notarize. `make release` signs with the Developer ID in `RELEASE_SIGN` and notarizes the `.dmg` (`make notarize`: submit, wait, staple), with the notarytool profile in `NOTARY_PROFILE` (`pinky-notary`), which you store once with `xcrun notarytool store-credentials pinky-notary --apple-id <Apple ID> --team-id <team>`. Releases themselves are built, signed and published by a workflow for both kinds of Mac, Windows and Linux; see [docs/RELEASING.md](docs/RELEASING.md).
-
-To try your build, open it (`open build/pinky/darwin-arm64/Pinky.app`) and connect your agent to it with Connect in its Settings › Agents, which uses this build's path, or for Claude Code from the checkout:
+用 Pinky 的话，装发布版就行（见[开始使用](#开始使用)）。自己构建需要 Go 1.27.3 或更高版本，Mac 上还要 Xcode 命令行工具。
 
 ```sh
-claude mcp add --scope user pinky -- "$PWD/build/pinky/darwin-arm64/Pinky.app/Contents/MacOS/Pinky" mcp
-mkdir -p ~/.claude/skills/pinky && cp docs/SKILL.md ~/.claude/skills/pinky/SKILL.md
+make check   # 构建（CGO_ENABLED=0）、vet、测试
+make app     # macOS：带 FFmpeg 和手机上的 Pinky 的 Pinky.app，以及 .dmg
 ```
 
-`go run ./cmd/pinky` does not see the app's FFmpeg: install FFmpeg 9 with Homebrew (`brew install ffmpeg`) or point at the build, `PINKY_FFMPEG_DIR=build/ffmpeg/lib go run ./cmd/pinky`.
+各系统的构建步骤、FFmpeg 和 adb 的打包方式、测试和代码结构，见英文版的 [Build from source](README.md#build-from-source)、[Build and test](README.md#build-and-test) 和 [Code layout](README.md#code-layout)。开发文档都是英文的：
 
-Unlocking a phone from the computer keeps its PIN in the login keychain and asks for Touch ID or the Mac's password each time. Unlock without asking asks once, then keeps the PIN in Pinky's memory until it ends.
+- [验收清单](docs/ACCEPTANCE.md)
+- [设计](docs/DESIGN.md)
+- [Agent 指南（SKILL.md）](docs/SKILL.md)和 [MCP 参考](docs/mcp.md)
+- [不在家里的手机](docs/away-from-home.md)
+- [参与开发须知](docs/WORKING.md)
+- [使用统计、崩溃报告和反馈](docs/TELEMETRY.md)
+- [更新日志](CHANGELOG.zh-CN.md)
 
-### Windows
+## 社区
 
-```sh
-go tool mygo build -platform windows/amd64 cmd/pinky   # build/pinky/windows-amd64/Pinky.exe (and an installer where NSIS is installed)
-go build -o pinky.exe ./cmd/pinky                      # a console build, for pinky devices and other commands in a terminal
-```
+欢迎来 [Discord](https://discord.gg/S27b7SHjng) 提问、分享你的 Agent 在手机上做了什么、关注开发进展。Bug 和功能建议也欢迎在 GitHub 提 issue；Pinky 里的「帮助 › 发送反馈…」会帮你填好诊断信息。
 
-Pinky.exe is a windowed program: agents that start `Pinky.exe mcp` talk to it over pipes, but a terminal shows nothing it prints, so use the console build there. A release's installer and zip carry FFmpeg next to `Pinky.exe` (with D3D11VA). For a build of your own, `scripts/ffmpeg.sh build/ffmpeg-windows windows-amd64` makes the DLLs in `build/ffmpeg-windows/bin` (in a Docker container); put them next to the executable, or set `PINKY_FFMPEG_DIR` to their folder (the `ffmpeg-n9.x-…-win64-lgpl-shared` builds at [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases) work too). A build of your own carries no adb, so Android phones need the one of Android's platform tools; `scripts/adb.sh build/adb-windows windows-amd64` builds Pinky's own (in a Docker container), whose `adb.exe` and two DLLs go next to the executable. iPhones are untested on Windows. PINs are kept in the Credential Manager, and each unlock asks through Windows Hello, or for the account's password where Hello is not set up. Unlock without asking asks once, then keeps the PIN in Pinky's memory until it ends.
-
-### Linux
-
-```sh
-go tool mygo build -platform linux/amd64 cmd/pinky   # build/pinky/linux-amd64/: pinky, a .deb, a .tar.gz with install.sh, a PKGBUILD
-```
-
-The window needs GTK 3 and EGL (`libgtk-3-0`, `libegl1`; Mesa draws it in software where there is no GPU). A release's `.tar.gz` and `.deb` carry FFmpeg next to `pinky`; it needs glibc 2.29 or later (Ubuntu 20.04, Debian 11 and newer) and decodes in software. For a build of your own, `scripts/ffmpeg.sh build/ffmpeg-linux linux-amd64` makes the libraries in `build/ffmpeg-linux/lib` (in a Docker container); put them next to the executable, or set `PINKY_FFMPEG_DIR` to their folder. For hardware decoding (VA-API), point `PINKY_FFMPEG_DIR` at an FFmpeg 9 that has it, such as the distribution's or FFmpeg-Builds' shared builds (which need `libva2` and `libva-drm2`); Pinky looks there first. iPhones are untested on Linux. PINs are kept in the Secret Service (GNOME Keyring, KWallet, KeePassXC) in a keyring of Pinky's own, which the first save asks you to give a password and which Pinky locks again after each use, so every unlock asks for that password. Unlock without asking asks once, then keeps the PIN in Pinky's memory until it ends.
-
-## Build and test
-
-```sh
-make check          # build (CGO_ENABLED=0), vet, test
-make app            # Pinky.app with FFmpeg and Pinky on the phone, and a .dmg (macOS)
-make ffmpeg         # FFmpeg 9 for Pinky.app, in build/ffmpeg
-make adb            # Pinky's own adb for Pinky.app, in build/adb (needs CMake)
-make companion      # the APK of Pinky on the phone (Android SDK and JDK needed)
-make e2e            # a binary with MyGo's automation socket, for UI checks
-scripts/smoke.sh    # the fake gateway, pinky devices and a task through pinky mcp
-make dist           # a dry run of a release, in dist/<version>/ (docs/RELEASING.md)
-```
-
-`go run ./cmd/pinky --fake` runs the app with two scripted phones (a payment to approve, a blocked banking app, a password field), so it needs no phone.
-
-Tests that need a real phone use the `device` build tag; see [docs/WORKING.md](docs/WORKING.md). `go run ./scripts/secretcheck` checks by hand that unlocking asks you (Touch ID, Windows Hello). `PINKY_FFMPEG_APP=build/pinky/darwin-arm64/Pinky.app go test -run TestPackagedFFmpeg ./internal/video/` checks that the app decodes with its own FFmpeg; given the folder of an unpacked Windows or Linux package, it checks that package's.
-
-CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) builds, vets and tests on Linux and Windows, builds and vets on macOS, runs `scripts/smoke.sh` on all three, packages for Linux and Windows, and on Linux opens the window under Xvfb and captures it through the automation socket. It runs for `main`, pull requests, by hand, and the platform session's `claude/platform-*` branches.
-
-## Code layout
-
-```text
-cmd/pinky/                    app, daemon and MCP shim in one binary
-internal/screen/              the screen format agents read
-internal/driver/              driver interfaces; android/ and ios/ implement them
-internal/gateway/             sessions, leases, the action pipeline, the client API
-internal/policy/, approval/   rules and approvals
-internal/history/             task history (SQLite)
-internal/mcp/                 the MCP server
-internal/api/                 the local socket for agents and clients
-internal/demo/                scripted fake phones
-internal/update/              new versions: the feed, checks, the swap, What's new
-internal/video/, ui/          the desktop client (MyGo native UI, FFmpeg decoding)
-internal/telemetry/           usage statistics, crash reports and feedback
-worker/                       the Cloudflare Worker that receives usage statistics and crash reports
-android/companion/            Pinky on the phone, the app for the phone (Kotlin)
-scripts/                      device locks and an MCP call script for checks
-docs/                         design, agent guide, MCP reference and notes
-```
-
-## Documents
-
-- [Acceptance checklist](docs/ACCEPTANCE.md)
-- [Design](docs/DESIGN.md)
-- [Agent guide (SKILL.md)](docs/SKILL.md) and [MCP reference](docs/mcp.md)
-- [Phones away from home](docs/away-from-home.md)
-- [Working on Pinky](docs/WORKING.md)
-- [Usage statistics, crash reports and feedback](docs/TELEMETRY.md)
-- Notes: [integration](docs/notes/integration.md), [gateway](docs/notes/gateway.md), [Android](docs/notes/android.md), [Pinky on the phone](docs/notes/companion.md), [iOS](docs/notes/ios.md), [client](docs/notes/client.md), [updates](docs/notes/updates.md), [telemetry](docs/notes/telemetry.md), [app logs](docs/notes/app-logs.md)
-- [Changelog](CHANGELOG.md)
-
-## Community
-
-Ask questions, share what your agent does on your phone and follow development on [Discord](https://discord.gg/S27b7SHjng). Bugs and feature requests are welcome as GitHub issues; Help › Send Feedback… in Pinky opens one with diagnostics filled in.
-
-## License
+## 许可证
 
 Apache-2.0
