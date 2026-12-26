@@ -123,6 +123,18 @@ class TaskActivity : Activity() {
         cards.addView(textCard, LinearLayout.LayoutParams(0, cardHeight, 1f).apply { marginStart = gap })
         content.addView(cards, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
+        // Keep custom schedules one tap away from the home screen. The schedules
+        // screen owns the full add/edit/pause/delete flow and Android permissions.
+        val schedulesButton = look.button(getString(R.string.xg_schedule_config_button), Look.Kind.SECONDARY) {
+            startActivity(Intent(this@TaskActivity, SchedulesActivity::class.java))
+        }
+        content.addView(
+            schedulesButton,
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, XgUi.dp(this, 52)).apply {
+                setMargins(XgUi.dp(this@TaskActivity, 16), XgUi.dp(this@TaskActivity, 14), XgUi.dp(this@TaskActivity, 16), 0)
+            },
+        )
+
         // Recent text conversations. Each row reopens the transcript and seeds the input.
         val historyTitle = TextView(this).apply {
             text = getString(R.string.xg_home_history_title)
