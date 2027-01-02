@@ -73,6 +73,7 @@ val companionVersionCode: Int = providers.gradleProperty("pinky.versionCode").or
 val releaseKeystore: Provider<String> = providers.environmentVariable("PINKY_COMPANION_KEYSTORE")
 val releaseKeystorePassword: Provider<String> = providers.environmentVariable("PINKY_COMPANION_KEYSTORE_PASSWORD")
 val releaseKeyAlias: Provider<String> = providers.environmentVariable("PINKY_COMPANION_KEY_ALIAS").orElse("pinky-companion")
+val voiceApiKey: Provider<String> = providers.environmentVariable("XG_VOICE_API_KEY").orElse("")
 
 android {
     namespace = "app.pinky.companion"
@@ -95,6 +96,7 @@ android {
         // phone (internal/standalone/control.go). Only this app's uid may
         // open it.
         buildConfigField("String", "CORE_SOCKET", "\"pinky_core\"")
+        buildConfigField("String", "VOICE_API_KEY", "\"${voiceApiKey.get().replace("\\", "\\\\").replace("\"", "\\\"")}\"")
     }
 
     // Pinky's Go core (libpinkycore.so, internal/standalone/libcore), which
@@ -130,7 +132,6 @@ android {
             // beside one, signed with the machine's own debug key
             // (~/.android/debug.keystore), which Android Studio's tools
             // create.
-            applicationIdSuffix = ".dev"
             buildConfigField("String", "SOCKET_NAME", "\"pinky_companion_dev\"")
             buildConfigField("String", "CORE_SOCKET", "\"pinky_core_dev\"")
         }
@@ -217,6 +218,8 @@ androidComponents {
 }
 
 dependencies {
+    // WebSocket (realtime voice) and HTTP (STT) for 小乖's voice APIs.
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     // Unit tests of the plain Kotlin rules (app/src/test): no phone needed.
     testImplementation("junit:junit:4.13.2")
     // org.json as Android has it, for the rules that read the core's JSON.

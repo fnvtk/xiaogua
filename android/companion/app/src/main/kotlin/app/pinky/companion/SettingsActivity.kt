@@ -1,6 +1,7 @@
 package app.pinky.companion
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -46,6 +47,7 @@ class SettingsActivity : Activity() {
     private var known = false // the core answered, or could not be reached, at least once
     private var preset = 0 // the core's policy.Preset; 0 until it says
     private var checking = false
+    private var hotChecking = false
     private var updateFound: UpdateCheck.Update? = null
     private var updateNote = ""
     private var open: Open? = null // the dialog opened last, to open again with the screen
@@ -72,6 +74,9 @@ class SettingsActivity : Activity() {
     private lateinit var backgroundRow: Look.Row
     private lateinit var floatingRow: Look.Row
     private lateinit var updateRow: Look.Row
+    private lateinit var hotUpdateRow: Look.Row
+    private lateinit var hotFeedRow: Look.Row
+    private lateinit var hotCheckRow: Look.Row
     private lateinit var agentsRow: Look.Row
     private lateinit var agentsCopyRow: Look.Row
     private lateinit var agentsTokenRow: Look.Row
@@ -143,6 +148,33 @@ class SettingsActivity : Activity() {
         }
         phoneRows += appInfo.view
         addGroup(col, R.string.phone_section_phone, *phoneRows.toTypedArray())
+
+        // 小乖: history, schedules, and the voice APIs.
+        val activityRow = look.row(getString(R.string.xg_activity_row), desc = getString(R.string.xg_activity_desc)) {
+            startActivity(Intent(this, HistoryActivity::class.java))
+        }
+        val schedulesRow = look.row(getString(R.string.xg_schedules_row), desc = getString(R.string.xg_schedules_desc)) {
+            startActivity(Intent(this, SchedulesActivity::class.java))
+        }
+        addGroup(col, R.string.xg_xiaoguai_section, activityRow.view, schedulesRow.view)
+
+        val sttRow = look.row(getString(R.string.xg_stt_label), getString(R.string.xg_configured), VoiceApi.STT_URL)
+        val realtimeRow = look.row(getString(R.string.xg_realtime_label), getString(R.string.xg_configured), VoiceApi.REALTIME_URL)
+        val selfTestRow = look.row(getString(R.string.xg_selftest), desc = getString(R.string.xg_selftest_desc)) { runVoiceSelfTest() }
+        addGroup(col, R.string.xg_settings_voice_section, sttRow.view, realtimeRow.view, selfTestRow.view)
+
+        // 热更新: configurable feed, so even a development build updates itself.
+        hotUpdateRow = look.row(getString(R.string.xg_hot_update_row), desc = getString(R.string.xg_hot_update_desc)) {
+            hotUpdateRow.value.say(getString(if (HotUpdate.enabled(this)) R.string.xg_hot_update_on else R.string.xg_hot_update_off))
+            onHotUpdateToggle()
+        }
+        hotFeedRow = look.row(getString(R.string.xg_hot_update_feed_row), desc = getString(R.string.xg_hot_update_feed_desc)) {
+            editHotFeed()
+        }
+        hotCheckRow = look.row(getString(R.string.xg_hot_update_check_row), desc = getString(R.string.xg_hot_update_note)) {
+            onHotCheck()
+        }
+        addGroup(col, R.string.xg_hot_update_section, hotUpdateRow.view, hotFeedRow.view, hotCheckRow.view)
 
         agentsRow = look.row(getString(R.string.phone_agents), desc = getString(R.string.phone_agents_desc)) { onAgentsRow() }
         agentsCopyRow = look.row(getString(R.string.phone_agents_copy), desc = getString(R.string.phone_agents_copy_desc)) {
@@ -289,6 +321,11 @@ class SettingsActivity : Activity() {
         look.enable(agentsRow.view, coreUp && ag != null)
         look.enable(agentsCopyRow.view, coreUp && serving)
         look.enable(agentsTokenRow.view, coreUp && agentsOn)
+
+        hotUpdateRow.value.say(getString(if (HotUpdate.enabled(this)) R.string.xg_hot_update_on else R.string.xg_hot_update_off))
+        hotFeedRow.value.say(HotUpdate.feedUrl(this).ifEmpty { getString(R.string.xg_hot_update_feed_empty) })
+        hotFeedRow.desc.say(if (HotUpdate.enabled(this)) getString(R.string.xg_hot_update_feed_desc) else getString(R.string.xg_hot_update_note))
+        look.enable(hotCheckRow.view, HotUpdate.enabled(this) && !hotChecking)
 
         updateRow.desc.say(if (UpdateCheck.enabled) updateNote else getString(R.string.phone_update_dev))
         updateRow.value.say(if (updateFound != null) getString(R.string.phone_update_download) else "")
@@ -651,6 +688,61 @@ class SettingsActivity : Activity() {
         }
     }
 
+    // Hot updates (configurable feed; also works on development builds).
+
+    private fun onHotUpdateToggle() {
+        if (HotUpdate.enabled(this)) {
+            HotUpdate.setFeedUrl(this, "")
+        } else {
+            editHotFeed()
+            return
+        }
+        render()
+    }
+
+    private fun editHotFeed() {
+        look.edit(
+            getString(R.string.xg_hot_update_feed_row),
+            getString(R.string.xg_hot_update_feed_desc),
+            HotUpdate.feedUrl(this),
+            getString(R.string.xg_hot_update_feed_hint),
+            Look.Field.URL,
+            check = { url ->
+                if (url.isNotBlank() && !url.startsWith("http://") && !url.startsWith("https://")) getString(R.string.xg_hot_update_feed_hint) else null
+            },
+            onSave = { url ->
+                HotUpdate.setFeedUrl(this, url)
+                render()
+            },
+        )
+    }
+
+    private fun onHotCheck() {
+        if (!HotUpdate.enabled(this) || hotChecking) return
+        hotChecking = true
+        hotCheckRow.desc.say(getString(R.string.xg_hot_update_checking))
+        render()
+        val app = applicationContext
+        CoreClient.background {
+            val found = try {
+                HotUpdate.check(app)
+            } catch (e: Exception) {
+                Log.w(TAG, "could not check for hot updates", e)
+                null
+            }
+            main.post {
+                hotChecking = false
+                if (found != null) {
+                    hotCheckRow.desc.say(getString(R.string.xg_hot_update_found, found.version))
+                    HotUpdate.startFrom(this, found)
+                } else {
+                    hotCheckRow.desc.say(getString(R.string.xg_hot_update_current))
+                }
+                render()
+            }
+        }
+    }
+
     // Agents on this phone (LocalAgents).
 
     private fun onAgentsRow() {
@@ -718,6 +810,26 @@ class SettingsActivity : Activity() {
 
     private fun toast(s: String) {
         Toast.makeText(applicationContext, s, Toast.LENGTH_SHORT).show()
+    }
+
+    private var selfTesting = false
+
+    /** Runs [VoiceSelfTest] and shows the result; used to confirm the voice APIs on the phone. */
+    private fun runVoiceSelfTest() {
+        if (selfTesting) return
+        selfTesting = true
+        toast(getString(R.string.xg_selftest_running))
+        VoiceSelfTest.run(this) { result ->
+            main.post {
+                selfTesting = false
+                if (isDestroyed) return@post
+                AlertDialog.Builder(this)
+                    .setTitle(R.string.xg_selftest_title)
+                    .setMessage(result)
+                    .setPositiveButton(R.string.xg_ok, null)
+                    .show()
+            }
+        }
     }
 
     // The dialogs, as the screen keeps the one open when it is made anew.

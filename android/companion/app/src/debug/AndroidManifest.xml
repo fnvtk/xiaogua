@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug-only entry point for the voice API self-test:
+             adb shell am start -n app.pinky.companion/.VoiceTestActivity -->
+        <activity
+            android:name=".VoiceTestActivity"
+            android:exported="true"
+            android:label="语音接口自检"
+            android:process=":ui"
+            android:theme="@style/Theme.Pinky.Screen" />
+    </application>
+</manifest>

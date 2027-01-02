@@ -2,6 +2,7 @@ package app.pinky.companion
 
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
@@ -31,6 +32,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.math.max
@@ -87,6 +91,9 @@ class AskActivity : Activity() {
     private var down = false
     private var starting = false
     private var listening = false // Android's speech recognizer is open for the panel
+    private var recorder: android.media.MediaRecorder? = null
+    private var recordingFile: File? = null
+    private var uploading = false
     private val created = System.currentTimeMillis()
     private val rerender = Runnable { render() }
     private val gone = CountDownLatch(1) // the panel was destroyed
@@ -108,7 +115,10 @@ class AskActivity : Activity() {
         }
         build()
         if (mode == Mode.SHARE) readShared()
-        if (savedInstanceState == null && ours && intent.getBooleanExtra(EXTRA_VOICE, false)) listen()
+        // Use the in-app recorder/STT pipeline. Launching Android's generic
+        // recognizer delegates to Xiaomi's removed speech app and shows an
+        // unavoidable removal notice on Redmi devices.
+        if (savedInstanceState == null && ours && intent.getBooleanExtra(EXTRA_VOICE, false)) toggleRecording()
         render()
         main.postDelayed(rerender, GRACE_MS)
     }
@@ -135,6 +145,10 @@ class AskActivity : Activity() {
     }
 
     override fun onDestroy() {
+        recorder?.runCatching { stop() }
+        recorder?.release()
+        recorder = null
+        recordingFile?.delete()
         gone.countDown()
         main.removeCallbacksAndMessages(null)
         super.onDestroy()
@@ -151,6 +165,12 @@ class AskActivity : Activity() {
         val before = input.text.toString().trimEnd()
         input.setText(if (before.isEmpty()) heard else "$before $heard")
         input.setSelection(input.text.length)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_RECORD_AUDIO && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) startRecording()
+        else if (requestCode == REQ_RECORD_AUDIO) note.say(getString(R.string.phone_voice_none))
     }
 
     // The card.
@@ -221,9 +241,7 @@ class AskActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, look.dp(10), 0, 0)
-            if (QuickAccess.voiceAvailable(this@AskActivity)) {
-                addView(look.iconButton(R.drawable.ic_mic, getString(R.string.phone_voice)) { listen() })
-            }
+            addView(look.iconButton(R.drawable.ic_mic, getString(R.string.phone_voice)) { toggleRecording() })
             addView(View(this@AskActivity), LinearLayout.LayoutParams(0, 1, 1f))
             addView(openButton)
             addView(askButton, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
@@ -371,6 +389,70 @@ class AskActivity : Activity() {
 
     // Asking.
 
+    private fun toggleRecording() {
+        if (uploading) return
+        if (recorder != null) stopRecording() else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), REQ_RECORD_AUDIO)
+        } else startRecording()
+    }
+
+    private fun startRecording() {
+        val file = File.createTempFile("pinky-stt-", ".m4a", cacheDir)
+        recordingFile = file
+        recorder = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) android.media.MediaRecorder(this) else @Suppress("DEPRECATION") android.media.MediaRecorder()).apply {
+            setAudioSource(android.media.MediaRecorder.AudioSource.MIC)
+            setOutputFormat(android.media.MediaRecorder.OutputFormat.MPEG_4)
+            setAudioEncoder(android.media.MediaRecorder.AudioEncoder.AAC)
+            setAudioEncodingBitRate(128_000)
+            setAudioSamplingRate(44_100)
+            setOutputFile(file.absolutePath)
+            prepare()
+            start()
+        }
+        note.say(getString(R.string.phone_recording))
+    }
+
+    private fun stopRecording() {
+        val file = recordingFile ?: return
+        val r = recorder
+        recorder = null
+        try {
+            r?.stop()
+        } catch (e: RuntimeException) {
+            file.delete()
+            note.say(getString(R.string.phone_voice_failed))
+            r?.release()
+            recordingFile = null
+            return
+        }
+        r?.release()
+        recordingFile = null
+        uploading = true
+        note.say(getString(R.string.phone_voice_uploading))
+        CoreClient.background { uploadStt(file) }
+    }
+
+    private fun uploadStt(file: File) {
+        var text: String? = null
+        try {
+            text = VoiceApi.transcribe(file, "audio/mp4", "recording.m4a")
+        } catch (e: Exception) {
+            Log.w(TAG, "STT upload failed", e)
+        } finally {
+            file.delete()
+        }
+        main.post {
+            uploading = false
+            if (text.isNullOrBlank()) note.say(getString(R.string.phone_voice_failed))
+            else {
+                val before = input.text.toString().trimEnd()
+                input.setText(if (before.isEmpty()) text else "$before $text")
+                input.setSelection(input.length())
+            }
+            render()
+        }
+    }
+
     private fun listen() {
         try {
             @Suppress("DEPRECATION")
@@ -462,6 +544,7 @@ class AskActivity : Activity() {
         private val ASSIST_ALIAS = AskActivity::class.java.name.substringBeforeLast('.') + ".AssistPinky"
         private const val TAG = "PinkyAsk"
         private const val REQ_VOICE = 1
+        private const val REQ_RECORD_AUDIO = 2
         private const val GRACE_MS = 3_000L
         private const val GONE_MS = 2_000L // at most this for the panel's close
         private const val LEAVE_MS = 400L // after it, for the accessibility service to see the app's window

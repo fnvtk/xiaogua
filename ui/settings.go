@@ -231,6 +231,7 @@ func (a *app) settingsSafety(c *mg.Context) {
 			{locales.SettingsSafetyPresetCommits(), locales.SettingsSafetyPresetCommitsDesc()},
 			{locales.SettingsSafetyPresetPayments(), locales.SettingsSafetyPresetPaymentsDesc()},
 			{locales.SettingsSafetyPresetEvery(), locales.SettingsSafetyPresetEveryDesc()},
+			{locales.SettingsSafetyPresetAutomatic(), locales.SettingsSafetyPresetAutomaticDesc()},
 		}
 		group(c).Role(mg.RoleRadioGroup).Label(locales.SettingsSafetyAskTitle()).Children(func() {
 			for i, pr := range presets {
@@ -940,7 +941,6 @@ func (a *app) settingsPrivacy(c *mg.Context) {
 			}
 		})
 	})
-	a.privacyTelemetry(c)
 	if a.set.confirm {
 		switch mg.AlertDialog(c, &a.set.confirm, locales.SettingsPrivacyDeleteTitle(),
 			locales.SettingsPrivacyDeleteMessage(),
